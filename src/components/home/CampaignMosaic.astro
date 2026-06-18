@@ -1,37 +1,39 @@
 ---
+import { withBase } from "@/utils/paths";
+
 const cards = [
   {
     title: "Cycling brands",
     cta: "Retail-ready lines",
-    href: "/customization",
+    href: withBase("/customization"),
     className: "lg:col-span-2 lg:row-span-2 mosaic-flagship",
     image: "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=1500&q=82"
   },
   {
     title: "Distributors",
     cta: "Wholesale supply",
-    href: "/products",
+    href: withBase("/products"),
     className: "mosaic-red",
     image: "https://images.unsplash.com/photo-1622260614153-03223fb72052?auto=format&fit=crop&w=1100&q=82"
   },
   {
     title: "Private label",
     cta: "Packaging options",
-    href: "/manufacturing-quality",
+    href: withBase("/manufacturing-quality"),
     className: "mosaic-lime",
     image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1100&q=82"
   },
   {
     title: "Clubs & teams",
     cta: "Team programs",
-    href: "/solutions/clubs-teams",
+    href: withBase("/solutions/clubs-teams"),
     className: "mosaic-cyan",
     image: "https://images.unsplash.com/photo-1558611848-73f7eb4001a1?auto=format&fit=crop&w=1100&q=82"
   },
   {
     title: "Events",
     cta: "Deadline RFQ",
-    href: "/solutions/events",
+    href: withBase("/solutions/events"),
     className: "mosaic-gold",
     image: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1100&q=82"
   }

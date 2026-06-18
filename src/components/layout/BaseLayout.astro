@@ -2,6 +2,7 @@
 import Footer from "./Footer.astro";
 import SiteHeader from "./SiteHeader.astro";
 import "@/styles/global.css";
+import { withBase } from "@/utils/paths";
 import { absoluteUrl, siteTitle } from "@/utils/seo";
 const {
   title,
@@ -21,7 +22,7 @@ const resolvedDescription = description ?? "Premium B2B cycling performance sock
     <title>{resolvedTitle}</title>
     <meta name="description" content={resolvedDescription} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
     <link rel="canonical" href={absoluteUrl(canonical)} />
     <meta property="og:title" content={resolvedTitle} />
     <meta property="og:description" content={resolvedDescription} />

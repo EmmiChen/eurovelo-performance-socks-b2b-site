@@ -1,4 +1,6 @@
 ---
+import { withBase } from "@/utils/paths";
+
 const gallery = [
   {
     src: "https://sockeloen.com/cdn/shop/files/Sockeloen-Fastest-sock-on-the-planet-468-all-white-aero-socks_1_OUTSIDE_3D_871c2509-0a34-42d9-9576-babc09d1b212.png?v=1744214757&width=1445",
@@ -85,7 +87,7 @@ const detailFeatures = [
       </div>
     </div>
 
-    <a class="cta" href="/request-a-quote?source=product-detail">Request Custom Samples</a>
+    <a class="cta" href={withBase("/request-a-quote?source=product-detail")}>Request Custom Samples</a>
 
     <div class="round-features">
       {detailFeatures.map((feature) => (

@@ -361,7 +361,7 @@ textarea {
     gap: 10px;
   }
 
-  .home-hero-nav__utility > a[href="/request-a-quote"] {
+  .home-hero-nav__utility > .home-hero-nav__quote {
     display: inline-flex;
     min-height: 50px;
     align-items: center;
@@ -393,7 +393,7 @@ textarea {
     font-size: 13px;
   }
 
-  .home-hero-nav__utility > a[href="/request-a-quote"] {
+  .home-hero-nav__utility > .home-hero-nav__quote {
     min-height: 44px;
     padding: 0 14px;
     font-size: 11px;

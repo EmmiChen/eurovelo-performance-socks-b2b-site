@@ -1,7 +1,9 @@
 ---
+import { withBase } from "@/utils/paths";
+
 const actions = [
-  { label: "Start an RFQ", href: "/request-a-quote?source=cycling-hero" },
-  { label: "View Products", href: "/products" }
+  { label: "Start an RFQ", href: withBase("/request-a-quote?source=cycling-hero") },
+  { label: "View Products", href: withBase("/products") }
 ];
 ---
 
@@ -24,7 +26,7 @@ const actions = [
     <span><strong>Artwork review</strong><em>Logo and color scope</em></span>
     <span><strong>Sample first</strong><em>Approval before bulk</em></span>
     <span><strong>Private label</strong><em>Packaging by request</em></span>
-    <a href="/request-a-quote?source=hero-proof">Get pricing</a>
+    <a href={withBase("/request-a-quote?source=hero-proof")}>Get pricing</a>
   </div>
 </section>
 

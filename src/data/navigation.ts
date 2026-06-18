@@ -1,8 +1,10 @@
+import { withBase } from "@/utils/paths";
+
 export const mainNav = [
-  { href: "/products", label: "Products" },
-  { href: "/solutions/cycling-brands", label: "Solutions" },
-  { href: "/resources", label: "Resources" },
-  { href: "/how-it-works", label: "How It Works" },
-  { href: "/manufacturing-quality", label: "Quality" },
-  { href: "/about", label: "About" }
+  { href: withBase("/products"), label: "Products" },
+  { href: withBase("/solutions/cycling-brands"), label: "Solutions" },
+  { href: withBase("/resources"), label: "Resources" },
+  { href: withBase("/how-it-works"), label: "How It Works" },
+  { href: withBase("/manufacturing-quality"), label: "Quality" },
+  { href: withBase("/about"), label: "About" }
 ];

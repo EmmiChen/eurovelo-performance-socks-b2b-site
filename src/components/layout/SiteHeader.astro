@@ -1,10 +1,11 @@
 ---
 import { mainNav } from "@/data/navigation";
+import { withBase } from "@/utils/paths";
 const { variant = "default" } = Astro.props as { variant?: "default" | "hero-overlay" };
 ---
 {variant === "hero-overlay" ? (
   <header class="home-hero-nav" aria-label="Homepage navigation">
-    <a href="/" class="home-hero-nav__brand" aria-label="VeloFit home">
+    <a href={withBase("/")} class="home-hero-nav__brand" aria-label="VeloFit home">
       <span>VF</span>
       <strong>VeloFit</strong>
     </a>
@@ -13,29 +14,29 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "hero-ove
       {mainNav.slice(0, 2).map((item) => (
         <a href={item.href}>{item.label}</a>
       ))}
-      <a class="home-hero-nav__primary" href="/request-a-quote">Request RFQ</a>
+      <a class="home-hero-nav__primary" href={withBase("/request-a-quote")}>Request RFQ</a>
       {mainNav.slice(2).map((item) => (
         <a href={item.href}>{item.label}</a>
       ))}
     </nav>
 
     <div class="home-hero-nav__utility">
-      <a href="/resources">Buyer Guide</a>
-      <a href="/request-a-quote">Quote</a>
+      <a href={withBase("/resources")}>Buyer Guide</a>
+      <a class="home-hero-nav__quote" href={withBase("/request-a-quote")}>Quote</a>
       <details>
         <summary>Menu</summary>
         <nav aria-label="Mobile navigation">
           {mainNav.map((item) => (
             <a href={item.href}>{item.label}</a>
           ))}
-          <a href="/request-a-quote">Request RFQ</a>
+          <a href={withBase("/request-a-quote")}>Request RFQ</a>
         </nav>
       </details>
     </div>
   </header>
 ) : (
   <header class="home-hero-nav home-hero-nav--page" aria-label="Site navigation">
-    <a href="/" class="home-hero-nav__brand" aria-label="VeloFit home">
+    <a href={withBase("/")} class="home-hero-nav__brand" aria-label="VeloFit home">
       <span>VF</span>
       <strong>VeloFit</strong>
     </a>
@@ -44,22 +45,22 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "hero-ove
       {mainNav.slice(0, 2).map((item) => (
         <a href={item.href}>{item.label}</a>
       ))}
-      <a class="home-hero-nav__primary" href="/request-a-quote">Request RFQ</a>
+      <a class="home-hero-nav__primary" href={withBase("/request-a-quote")}>Request RFQ</a>
       {mainNav.slice(2).map((item) => (
         <a href={item.href}>{item.label}</a>
       ))}
     </nav>
 
     <div class="home-hero-nav__utility">
-      <a href="/resources">Buyer Guide</a>
-      <a href="/request-a-quote">Quote</a>
+      <a href={withBase("/resources")}>Buyer Guide</a>
+      <a class="home-hero-nav__quote" href={withBase("/request-a-quote")}>Quote</a>
       <details>
         <summary>Menu</summary>
         <nav aria-label="Mobile navigation">
           {mainNav.map((item) => (
             <a href={item.href}>{item.label}</a>
           ))}
-          <a href="/request-a-quote">Request RFQ</a>
+          <a href={withBase("/request-a-quote")}>Request RFQ</a>
         </nav>
       </details>
     </div>

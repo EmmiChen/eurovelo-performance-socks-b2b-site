@@ -1,5 +1,6 @@
 ---
 import type { Solution } from "@/data/types";
+import { withBase } from "@/utils/paths";
 
 const { solution } = Astro.props as { solution: Solution };
 
@@ -24,8 +25,8 @@ const heroImage = heroImages[solution.slug] ?? heroImages["cycling-brands"];
     <span>{solution.summary}</span>
     <em>{solution.fit}</em>
     <div class="solution-hero__actions">
-      <a href={`/request-a-quote?buyer=${solution.slug}`}>Start RFQ</a>
-      <a href="/products">View products</a>
+      <a href={withBase(`/request-a-quote?buyer=${solution.slug}`)}>Start RFQ</a>
+      <a href={withBase("/products")}>View products</a>
     </div>
   </div>
 </section>

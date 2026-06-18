@@ -1,5 +1,6 @@
 ---
 import Container from "../common/Container.astro";
+import { withBase } from "@/utils/paths";
 ---
 <footer class="site-footer">
   <Container className="py-14 sm:py-18 lg:py-20">
@@ -17,15 +18,15 @@ import Container from "../common/Container.astro";
           Share your product direction, quantity range, artwork status, and packaging needs. We will shape it into a reviewable RFQ.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="/request-a-quote?source=footer" class="footer-primary-button">Start RFQ</a>
-          <a href="/products" class="footer-secondary-button">View products</a>
+          <a href={withBase("/request-a-quote?source=footer")} class="footer-primary-button">Start RFQ</a>
+          <a href={withBase("/products")} class="footer-secondary-button">View products</a>
         </div>
       </div>
     </div>
 
     <div class="grid gap-10 pt-10 lg:grid-cols-[1.2fr_1fr_1fr_1.15fr]">
       <div>
-        <a href="/" class="group inline-flex items-center gap-3" aria-label="VeloFit home">
+        <a href={withBase("/")} class="group inline-flex items-center gap-3" aria-label="VeloFit home">
           <span class="brand-mark brand-mark--footer" aria-hidden="true"></span>
           <span>
             <span class="block text-[22px] font-black uppercase italic text-ink transition group-hover:text-signal">VeloFit</span>
@@ -41,19 +42,19 @@ import Container from "../common/Container.astro";
       <div>
         <p class="footer-heading">Programs</p>
         <ul class="mt-4 space-y-3 text-[14px] font-semibold text-graphite">
-          <li><a class="footer-link" href="/products">Products</a></li>
-          <li><a class="footer-link" href="/customization">Customization</a></li>
-          <li><a class="footer-link" href="/manufacturing-quality">Manufacturing & Quality</a></li>
-          <li><a class="footer-link" href="/request-a-quote">Request a Quote</a></li>
+          <li><a class="footer-link" href={withBase("/products")}>Products</a></li>
+          <li><a class="footer-link" href={withBase("/customization")}>Customization</a></li>
+          <li><a class="footer-link" href={withBase("/manufacturing-quality")}>Manufacturing & Quality</a></li>
+          <li><a class="footer-link" href={withBase("/request-a-quote")}>Request a Quote</a></li>
         </ul>
       </div>
       <div>
         <p class="footer-heading">Buyer Paths</p>
         <ul class="mt-4 space-y-3 text-[14px] font-semibold text-graphite">
-          <li><a class="footer-link" href="/solutions/cycling-brands">Cycling Brands</a></li>
-          <li><a class="footer-link" href="/solutions/clubs-teams">Clubs & Teams</a></li>
-          <li><a class="footer-link" href="/solutions/oem-private-label">OEM / Private Label</a></li>
-          <li><a class="footer-link" href="/resources">Resources</a></li>
+          <li><a class="footer-link" href={withBase("/solutions/cycling-brands")}>Cycling Brands</a></li>
+          <li><a class="footer-link" href={withBase("/solutions/clubs-teams")}>Clubs & Teams</a></li>
+          <li><a class="footer-link" href={withBase("/solutions/oem-private-label")}>OEM / Private Label</a></li>
+          <li><a class="footer-link" href={withBase("/resources")}>Resources</a></li>
         </ul>
       </div>
       <div>
@@ -72,8 +73,8 @@ import Container from "../common/Container.astro";
     <div class="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-[12px] font-bold uppercase tracking-[0.12em] text-steel sm:flex-row sm:items-center sm:justify-between">
       <p>© 2026 VeloFit. B2B cycling sock programs.</p>
       <div class="flex gap-5">
-        <a class="hover:text-signal" href="/privacy">Privacy</a>
-        <a class="hover:text-signal" href="/terms">Terms</a>
+        <a class="hover:text-signal" href={withBase("/privacy")}>Privacy</a>
+        <a class="hover:text-signal" href={withBase("/terms")}>Terms</a>
       </div>
     </div>
   </Container>

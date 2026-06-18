@@ -1,0 +1,517 @@
+---
+type UseCaseModule = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  copy: string;
+  points: string[];
+  mainImage: string;
+  mainAlt: string;
+  smallImages: Array<{
+    label: string;
+    title: string;
+    image: string;
+    alt: string;
+  }>;
+};
+
+const modules: UseCaseModule[] = [
+  {
+    eyebrow: "For Sports Teams",
+    title: "运动团队方案",
+    subtitle: "足球、篮球、跑步等各类运动队",
+    copy:
+      "队服可以很正式，袜子也别只是凑数。把队徽、主客场配色和不同尺码一次排清楚，赛季中有人补单也能跟得上节奏。",
+    points: ["队徽 Logo 刺绣", "球队配色开发", "混码混款订购", "赛季快速补单"],
+    mainImage:
+      "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1200&q=82",
+    mainAlt: "Sports team huddle on a field",
+    smallImages: [
+      {
+        label: "Team sock run",
+        title: "把队徽和号码感做进袜子",
+        image: "https://premiumracegear.com/cdn/shop/files/custom_running_socks.jpg?v=1727413270&width=900",
+        alt: "Custom running socks product photo"
+      },
+      {
+        label: "Logo placement",
+        title: "适合训练、比赛和替补补单",
+        image: "https://custom.sockclub.com/hubfs/Custom%20Athletic%20Socks-3.jpg",
+        alt: "Custom athletic socks with sport styling"
+      }
+    ]
+  },
+  {
+    eyebrow: "For Clubs & Societies",
+    title: "俱乐部与社团方案",
+    subtitle: "骑行、高尔夫、滑雪、大学社团等",
+    copy:
+      "会员款不一定要做得很复杂，但要让人一眼认出这是自己圈子里的东西。小批量、活动纪念款和会员分层价格，都可以提前按社群节奏规划。",
+    points: ["会员统一标识", "小批量起订", "活动纪念款", "会员分级定价支持"],
+    mainImage:
+      "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=1200&q=82",
+    mainAlt: "Cycling club riders on the road",
+    smallImages: [
+      {
+        label: "Cycling club",
+        title: "骑行俱乐部统一视觉",
+        image:
+          "https://sockeloen.com/cdn/shop/files/Sockeloen-Fastest-sock-on-the-planet-468-all-white-aero-socks_5_ANGLE_3D_7a3aaf7d-2bf6-4b76-9b97-12e960b1bb80.png?v=1744214757&width=900",
+        alt: "White aero cycling sock angled product image"
+      },
+      {
+        label: "Club capsule",
+        title: "活动日、会员日都能单独做款",
+        image: "https://custom.sockclub.com/hubfs/sockclub_homepage/case-studies/feature-image-1.webp",
+        alt: "Custom sock club case study product image"
+      }
+    ]
+  },
+  {
+    eyebrow: "For Brands & Private Label",
+    title: "品牌与贴牌方案",
+    subtitle: "新兴袜子品牌、服装品牌、运动品牌",
+    copy:
+      "不是只把 Logo 放上去，而是让一双袜子看起来像真正能上架的产品。从吊牌、包装、SKU 组合到独家款式保护，按品牌线的方式推进。",
+    points: ["吊牌/包装定制", "品牌故事植入", "多 SKU 开发", "独家款式保护", "Retail-ready 包装"],
+    mainImage:
+      "https://customsocklab.com/wp-content/uploads/2021/12/custom-sock-packaging-header-1600x1200-1.webp",
+    mainAlt: "Custom sock packaging with branded box",
+    smallImages: [
+      {
+        label: "Packaging",
+        title: "吊牌、腰封、盒装一起规划",
+        image:
+          "https://customsocklab.com/wp-content/uploads/2022/01/custom-sock-hang-tags-option-header-1600x1200-1.webp",
+        alt: "Custom sock hang tag packaging"
+      },
+      {
+        label: "Retail-ready",
+        title: "到仓后更接近可直接上架",
+        image:
+          "https://customsocklab.com/wp-content/uploads/2021/12/custom-sock-packaging-header-large-bag-header-1600x1200-1.webp",
+        alt: "Custom sock bag packaging"
+      }
+    ]
+  },
+  {
+    eyebrow: "For Events & Merchandise",
+    title: "赛事活动与周边方案",
+    subtitle: "马拉松、慈善跑、企业运动会、音乐节、展会",
+    copy:
+      "活动周边最怕错过时间点。我们会把活动 Logo、交期倒排和包装形式提前锁住，让袜子像纪念品，也像大家真的愿意穿走的装备。",
+    points: ["活动 Logo 印制", "倒计时生产保障", "大批量快速交付", "礼品包装"],
+    mainImage:
+      "https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1200&q=82",
+    mainAlt: "Marathon runners at an event",
+    smallImages: [
+      {
+        label: "Race merch",
+        title: "赛事包、完赛礼、赞助礼都适用",
+        image:
+          "https://customsocklab.com/wp-content/uploads/2021/12/custom-sock-packaging-header-single-wrap-header-1600x1200-1.webp",
+        alt: "Custom sock single wrap packaging"
+      },
+      {
+        label: "Fast delivery",
+        title: "按活动日期倒排打样和生产",
+        image: "https://premiumracegear.com/cdn/shop/files/race_33922_custom_socks_homepage_blocks.jpg?v=1753932680&width=900",
+        alt: "Custom race socks on display"
+      }
+    ]
+  },
+  {
+    eyebrow: "For Retailers & Wholesale",
+    title: "零售与批发方案",
+    subtitle: "精品店、买手店、线上零售店、批发商",
+    copy:
+      "先试销，再放量，是更稳的生意节奏。我们可以围绕现货批发、爆款推荐、快速补货和白标合作，帮你把货盘做得轻一点、周转快一点。",
+    points: ["现货批发", "低风险试销", "爆款推荐", "快速补货", "白标或品牌化合作"],
+    mainImage:
+      "https://images.unsplash.com/photo-1523381294911-8d3cead13475?auto=format&fit=crop&w=1200&q=82",
+    mainAlt: "Retail clothing store display",
+    smallImages: [
+      {
+        label: "Shelf-ready",
+        title: "适合门店和线上货盘陈列",
+        image:
+          "https://customsocklab.com/wp-content/uploads/2021/12/custom-sock-packaging-header-small-bag-header-1600x1200-1.webp",
+        alt: "Small bag packaging for custom socks"
+      },
+      {
+        label: "Wholesale set",
+        title: "白标合作也能保持干净包装",
+        image:
+          "https://boardroomsocks.com/cdn/shop/files/merino-wool-patterned-dress-socks-gift-box-6-pair_2048x.webp?v=1747760866",
+        alt: "Sock gift box wholesale product set"
+      }
+    ]
+  },
+  {
+    eyebrow: "For Corporates & Promotional",
+    title: "企业礼赠品方案",
+    subtitle: "员工福利、客户赠品、品牌周边",
+    copy:
+      "企业礼品不需要喊得很大声，质感要到位。VI 色、低调图案、节日礼盒和跨地区分发可以一起考虑，让礼物拿出来不尴尬，也足够实用。",
+    points: ["企业 VI 色定制", "低调商务款", "节日礼盒包装", "全球物流分发"],
+    mainImage:
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=82",
+    mainAlt: "Corporate team working around a table",
+    smallImages: [
+      {
+        label: "Gift box",
+        title: "节日礼盒、员工福利都能落地",
+        image:
+          "https://boardroomsocks.com/cdn/shop/files/merino-wool-over-the-calf-socks-gift-box_2048x.webp?v=1747760866",
+        alt: "Premium sock gift box"
+      },
+      {
+        label: "Business tone",
+        title: "低调配色也能保留企业识别",
+        image:
+          "https://customsocklab.com/wp-content/uploads/2022/01/custom-sock-sleeves-option-header-1600x1200-1.webp",
+        alt: "Custom sock sleeve packaging"
+      }
+    ]
+  },
+  {
+    eyebrow: "For Designers & Creators",
+    title: "设计师与创作者方案",
+    subtitle: "拥有独特 IP 或艺术图案的个人/工作室",
+    copy:
+      "好看的图案落到袜子上，最难的是颜色、线条和边界。我们会一起判断适合提花还是印花，把小批量创意尽量做得像正式作品，而不是试验品。",
+    points: ["高精度图案提花/印花", "色彩还原", "设计保护", "小批量创意落地"],
+    mainImage:
+      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=82",
+    mainAlt: "Designer drawing colorful artwork",
+    smallImages: [
+      {
+        label: "Artwork socks",
+        title: "IP 图案可以先从小批量测试",
+        image:
+          "https://customsocklab.com/wp-content/uploads/2021/12/custom-sock-packaging-header-box-bag-header-1600x1200-1.webp",
+        alt: "Custom sock box and bag packaging"
+      },
+      {
+        label: "Color work",
+        title: "提花、印花按图案细节判断",
+        image: "https://custom.sockclub.com/hubfs/Custom%20Socks%20with%20Logo%20Examples.jpg",
+        alt: "Custom socks with logo examples"
+      }
+    ]
+  }
+];
+---
+
+<section class="solution-usecase-editorial" aria-label="Solution use case modules">
+  <div class="solution-usecase-shell">
+    {modules.map((module, index) => (
+      <article class="story-grid">
+        <figure class="hero-media">
+          <img src={module.mainImage} alt={module.mainAlt} loading={index === 0 ? "eager" : "lazy"} />
+          <figcaption>{module.subtitle}</figcaption>
+        </figure>
+
+        <div class="story-copy">
+          <div class="text-block">
+            <p class="eyebrow">{module.eyebrow}</p>
+            <h2>{module.title}</h2>
+            <p class="excerpt">{module.copy}</p>
+            <div class="point-row" aria-label={`${module.title}重点`}>
+              {module.points.map((point) => (
+                <span>{point}</span>
+              ))}
+            </div>
+          </div>
+
+          <div class="product-row" aria-label={`${module.title} related images`}>
+            {module.smallImages.map((item) => (
+              <div class="product-card">
+                <span class="image-box">
+                  <img src={item.image} alt={item.alt} loading="lazy" />
+                </span>
+                <span class="brand">{item.label}</span>
+                <strong>{item.title}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .solution-usecase-editorial {
+    --paper: #ffffff;
+    --soft: #f5f4f1;
+    --ink: #171717;
+    --muted: #7a766f;
+    --line: #e5e1da;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
+
+  .solution-usecase-shell {
+    width: min(100%, 1460px);
+    margin: 0 auto;
+    padding: clamp(42px, 6vw, 78px) clamp(18px, 4vw, 34px) clamp(56px, 7vw, 92px);
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(360px, 0.9fr);
+    gap: clamp(40px, 7vw, 118px);
+    align-items: start;
+    min-width: 0;
+    padding: clamp(28px, 5vw, 64px) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .story-grid:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .hero-media {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .hero-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: var(--soft);
+    transition:
+      transform 260ms ease,
+      filter 260ms ease;
+  }
+
+  .hero-media:hover img {
+    transform: scale(1.012);
+    filter: saturate(1.04);
+  }
+
+  .hero-media figcaption {
+    margin-top: 8px;
+    color: #56524b;
+    font-size: 12px;
+    font-weight: 520;
+    line-height: 1.35;
+  }
+
+  .story-copy {
+    display: grid;
+    min-width: 0;
+    min-height: 100%;
+    grid-template-rows: auto 1fr;
+    gap: clamp(42px, 9vw, 128px);
+    padding-top: 2px;
+  }
+
+  .text-block {
+    max-width: 610px;
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    max-width: 620px;
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(25px, 2.6vw, 38px);
+    font-weight: 560;
+    letter-spacing: 0;
+    line-height: 1.12;
+  }
+
+  .excerpt {
+    max-width: 620px;
+    margin: 19px 0 0;
+    color: #302e2a;
+    font-size: clamp(13px, 1.05vw, 16px);
+    font-weight: 440;
+    letter-spacing: 0;
+    line-height: 1.58;
+  }
+
+  .point-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .point-row span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #faf9f7;
+    padding: 0 12px;
+    color: #282622;
+    font-size: 12px;
+    font-weight: 560;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .product-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-self: end;
+    max-width: 560px;
+    min-width: 0;
+  }
+
+  .product-card {
+    display: block;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .image-box {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--soft);
+  }
+
+  .image-box img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    padding: 10%;
+    transition:
+      transform 180ms ease,
+      filter 180ms ease;
+  }
+
+  .product-card:hover .image-box img {
+    transform: scale(1.035);
+    filter: saturate(1.06);
+  }
+
+  .brand,
+  .product-card strong {
+    display: block;
+    letter-spacing: 0;
+  }
+
+  .brand {
+    margin-top: 12px;
+    color: #9a958d;
+    font-size: 12px;
+    font-weight: 540;
+    line-height: 1.15;
+  }
+
+  .product-card strong {
+    margin-top: 5px;
+    color: var(--ink);
+    font-size: clamp(13px, 1vw, 16px);
+    font-weight: 560;
+    line-height: 1.22;
+  }
+
+  @media (max-width: 980px) {
+    .solution-usecase-shell {
+      padding-right: 20px;
+      padding-left: 20px;
+    }
+
+    .story-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .story-copy {
+      gap: 34px;
+    }
+
+    .text-block,
+    .product-row {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .solution-usecase-shell {
+      padding: 34px 14px 50px;
+    }
+
+    .story-grid {
+      gap: 24px;
+      padding: 36px 0;
+    }
+
+    .story-grid:first-child {
+      padding-top: 0;
+    }
+
+    .story-copy {
+      gap: 24px;
+    }
+
+    .hero-media img {
+      aspect-ratio: 4 / 5;
+    }
+
+    h2 {
+      font-size: 25px;
+    }
+
+    .excerpt {
+      margin-top: 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .point-row {
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .point-row span {
+      min-height: 28px;
+      padding: 0 10px;
+      font-size: 11px;
+      white-space: normal;
+    }
+
+    .product-row {
+      gap: 16px;
+    }
+
+    .image-box img {
+      padding: 8%;
+    }
+  }
+</style>

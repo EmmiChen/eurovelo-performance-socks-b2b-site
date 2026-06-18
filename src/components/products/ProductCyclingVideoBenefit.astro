@@ -1,6 +1,8 @@
 ---
-const desktopVideo = "/assets/cycling-socks-closeup.mp4";
-const mobileVideo = "/assets/cycling-socks-closeup.mp4";
+import { withBase } from "@/utils/paths";
+
+const desktopVideo = withBase("/assets/cycling-socks-closeup.mp4");
+const mobileVideo = withBase("/assets/cycling-socks-closeup.mp4");
 const poster = "https://images.pexels.com/videos/5837710/active-lifestyle-athlete-athletics-outdoor-activity-5837710.jpeg?auto=compress&cs=tinysrgb&w=1600";
 ---
 
@@ -17,7 +19,7 @@ const poster = "https://images.pexels.com/videos/5837710/active-lifestyle-athlet
     <p class="eyebrow">Ride-ready custom socks</p>
     <h2>BUILT FOR THE PELOTON</h2>
     <p class="subcopy">Sharp cuff graphics. Locked-in fit. Custom batches made for teams, clubs, events, and cycling brands.</p>
-    <a href="/request-a-quote?source=products-video" class="bundle-button">Start Your Sock Line</a>
+    <a href={withBase("/request-a-quote?source=products-video")} class="bundle-button">Start Your Sock Line</a>
   </div>
 </section>
 

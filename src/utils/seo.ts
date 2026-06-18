@@ -1,5 +1,7 @@
+import { withBase } from "./paths";
+
 export function absoluteUrl(path = "/") {
-  return new URL(path, "https://example.com").toString();
+  return new URL(withBase(path), "https://emmichen.github.io").toString();
 }
 
 export function siteTitle(page?: string) {

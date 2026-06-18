@@ -1,4 +1,6 @@
 ---
+import { withBase } from "@/utils/paths";
+
 const reviews = [
   {
     category: "Team buyer",
@@ -7,7 +9,7 @@ const reviews = [
     excerpt: "Color direction, size mix, and logo placement can be reviewed before the order moves forward.",
     date: "Custom team socks",
     author: "Club program",
-    url: "/solutions/clubs-teams"
+    url: withBase("/solutions/clubs-teams")
   },
   {
     category: "Brand buyer",
@@ -16,7 +18,7 @@ const reviews = [
     excerpt: "Use the review area to show practical feedback around sample checks, artwork, and repeat orders.",
     date: "Product review",
     author: "Retail route",
-    url: "/products"
+    url: withBase("/products")
   },
   {
     category: "Repeat partner",
@@ -25,7 +27,7 @@ const reviews = [
     excerpt: "Keep the sock, label, package, and size spread easy to recognize when the next drop comes back.",
     date: "Private label",
     author: "OEM route",
-    url: "/solutions/oem-private-label"
+    url: withBase("/solutions/oem-private-label")
   }
 ];
 ---

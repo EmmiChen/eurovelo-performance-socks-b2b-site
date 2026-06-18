@@ -1,4 +1,6 @@
 ---
+import { withBase } from "@/utils/paths";
+
 const customImages = [
   {
     src: "https://delcampogolf.com/cdn/shop/files/del_campo_-_TPC_Louisiana.jpg?v=1719174079&width=700",
@@ -113,7 +115,7 @@ const products = [
       Use this area to show what buyers can actually order: team socks, retail drops, event gifts,
       private-label runs, and repeatable color stories.
     </p>
-    <a class="cta" href="/request-a-quote">Start a product brief</a>
+    <a class="cta" href={withBase("/request-a-quote")}>Start a product brief</a>
   </div>
 
   <div class="tape-gallery" aria-label="Smooth custom sock image carousel">

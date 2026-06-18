@@ -1,5 +1,6 @@
 ---
 import { buyerTypes } from "@/data/content";
+import { withBase } from "@/utils/paths";
 ---
 
 <section class="bg-paper text-ink">
@@ -18,10 +19,10 @@ import { buyerTypes } from "@/data/content";
             A clean RFQ path for custom logo, team, wholesale, and OEM sock programs.
           </p>
           <div class="flex shrink-0 gap-3">
-            <a href="/request-a-quote?source=campaign-hero" class="inline-flex min-h-12 items-center justify-center rounded-none bg-white px-6 text-[13px] font-black uppercase tracking-[0.1em] text-ink transition hover:bg-[#18a058] hover:text-white">
+            <a href={withBase("/request-a-quote?source=campaign-hero")} class="inline-flex min-h-12 items-center justify-center rounded-none bg-white px-6 text-[13px] font-black uppercase tracking-[0.1em] text-ink transition hover:bg-[#18a058] hover:text-white">
               Get a Free Quote
             </a>
-            <a href="/products" class="inline-flex min-h-12 items-center justify-center rounded-none border border-white/58 px-6 text-[13px] font-black uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white hover:text-ink">
+            <a href={withBase("/products")} class="inline-flex min-h-12 items-center justify-center rounded-none border border-white/58 px-6 text-[13px] font-black uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white hover:text-ink">
               What We Offer
             </a>
           </div>
@@ -33,7 +34,7 @@ import { buyerTypes } from "@/data/content";
   <div class="border-y border-line bg-white">
     <div class="mx-auto grid max-w-[1680px] px-5 sm:grid-cols-5 sm:px-8 lg:px-12">
       {buyerTypes.map((buyer) => (
-        <a href={`/solutions/${buyer.slug}`} class="group border-line py-5 transition hover:bg-mist sm:border-r sm:px-4 lg:px-6 last:sm:border-r-0">
+        <a href={withBase(`/solutions/${buyer.slug}`)} class="group border-line py-5 transition hover:bg-mist sm:border-r sm:px-4 lg:px-6 last:sm:border-r-0">
           <span class="block text-[11px] font-black uppercase tracking-[0.12em] text-ink">{buyer.label}</span>
           <span class="mt-2 block text-[12px] leading-5 text-steel group-hover:text-graphite">{buyer.note}</span>
         </a>

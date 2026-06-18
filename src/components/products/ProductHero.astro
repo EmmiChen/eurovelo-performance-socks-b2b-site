@@ -1,4 +1,6 @@
 ---
+import { withBase } from "@/utils/paths";
+
 const heroImage = "https://sockeloen.com/cdn/shop/files/IMG_2820.jpg?v=1733590592&width=2400";
 ---
 
@@ -13,7 +15,7 @@ const heroImage = "https://sockeloen.com/cdn/shop/files/IMG_2820.jpg?v=173359059
       Aero yarns, clean logo placement, and batch-ready production for cycling brands, teams, events, and distributors.
     </span>
     <div class="product-hero__actions">
-      <a href="/request-a-quote?source=products-hero">Start an RFQ</a>
+      <a href={withBase("/request-a-quote?source=products-hero")}>Start an RFQ</a>
       <a href="#product-detail">View products</a>
     </div>
   </div>

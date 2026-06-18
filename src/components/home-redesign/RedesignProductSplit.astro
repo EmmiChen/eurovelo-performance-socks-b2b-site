@@ -1,4 +1,6 @@
 ---
+import { withBase } from "@/utils/paths";
+
 const partnerPhotos = [
   "https://plus.unsplash.com/premium_photo-1723642590072-d2e54de6c21e?fm=jpg&q=72&w=1600&auto=format&fit=crop",
   "https://images.unsplash.com/photo-1630837045253-a9bf26e51f02?fm=jpg&q=72&w=1600&auto=format&fit=crop",
@@ -9,19 +11,19 @@ const partnerCards = [
   {
     title: "Bike shops",
     body: "Small runs for shop walls, weekend rides, and restocks that need to arrive ready.",
-    href: "/solutions/distributors-wholesalers",
+    href: withBase("/solutions/distributors-wholesalers"),
     action: "Shop programs"
   },
   {
     title: "Club teams",
     body: "Sponsor logos, team colors, mixed sizes, and late roster changes kept tidy.",
-    href: "/solutions/clubs-teams",
+    href: withBase("/solutions/clubs-teams"),
     action: "Team orders"
   },
   {
     title: "Private labels",
     body: "Quiet samples, packaging tests, and repeat lines shaped around the buyer's own brand.",
-    href: "/solutions/oem-private-label",
+    href: withBase("/solutions/oem-private-label"),
     action: "Private label"
   }
 ];
