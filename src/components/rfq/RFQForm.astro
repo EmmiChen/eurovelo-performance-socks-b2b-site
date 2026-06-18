@@ -1,0 +1,84 @@
+---
+const buyerTypes = [
+  "Cycling brand",
+  "Distributor / wholesaler",
+  "Club / team",
+  "Event buyer",
+  "OEM / private label"
+];
+
+const productInterests = [
+  "Road cycling socks",
+  "Custom team socks",
+  "OEM / private-label program",
+  "Not sure yet"
+];
+---
+<div class="grid gap-6 lg:grid-cols-[7fr_5fr]">
+  <form class="border border-line bg-white p-5 sm:p-7" method="post" enctype="multipart/form-data">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="block text-[14px] font-semibold text-ink">
+        Name *
+        <input class="mt-2 w-full border border-line bg-white px-3 py-3 text-[14px] text-ink" name="name" required />
+      </label>
+      <label class="block text-[14px] font-semibold text-ink">
+        Business email *
+        <input class="mt-2 w-full border border-line bg-white px-3 py-3 text-[14px] text-ink" type="email" name="email" required />
+      </label>
+      <label class="block text-[14px] font-semibold text-ink">
+        Company *
+        <input class="mt-2 w-full border border-line bg-white px-3 py-3 text-[14px] text-ink" name="company" required />
+      </label>
+      <label class="block text-[14px] font-semibold text-ink">
+        Country / market
+        <input class="mt-2 w-full border border-line bg-white px-3 py-3 text-[14px] text-ink" name="country" />
+      </label>
+      <label class="block text-[14px] font-semibold text-ink">
+        Buyer type
+        <select class="mt-2 w-full border border-line bg-white px-3 py-3 text-[14px] text-ink" name="buyerType">
+          <option value="">Select</option>
+          {buyerTypes.map((item) => <option>{item}</option>)}
+        </select>
+      </label>
+      <label class="block text-[14px] font-semibold text-ink">
+        Product interest
+        <select class="mt-2 w-full border border-line bg-white px-3 py-3 text-[14px] text-ink" name="productInterest">
+          <option value="">Select</option>
+          {productInterests.map((item) => <option>{item}</option>)}
+        </select>
+      </label>
+      <label class="block text-[14px] font-semibold text-ink">
+        Quantity range
+        <input class="mt-2 w-full border border-line bg-white px-3 py-3 text-[14px] text-ink" name="quantity" placeholder="Example: 300-999 pairs" />
+      </label>
+      <label class="block text-[14px] font-semibold text-ink">
+        Target date
+        <input class="mt-2 w-full border border-line bg-white px-3 py-3 text-[14px] text-ink" type="date" name="targetDate" />
+      </label>
+      <label class="block text-[14px] font-semibold text-ink sm:col-span-2">
+        Requirements *
+        <textarea class="mt-2 min-h-[140px] w-full border border-line bg-white px-3 py-3 text-[14px] text-ink" name="requirements" required placeholder="Product type, logo or artwork status, packaging, sample needs, delivery goals."></textarea>
+      </label>
+      <label class="block border border-dashed border-line bg-paper p-4 text-[14px] font-semibold text-ink sm:col-span-2">
+        Upload artwork or tech pack
+        <span class="mt-1 block text-[13px] font-normal leading-5 text-steel">PDF, PNG, JPG, or SVG. Optional at this stage.</span>
+        <input class="mt-3 block w-full text-[14px]" type="file" name="artwork" accept=".pdf,.png,.jpg,.jpeg,.svg" />
+      </label>
+    </div>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+      <p class="max-w-md text-[13px] leading-5 text-steel">Final pricing, lead time, MOQ, and documentation are confirmed after review.</p>
+      <button class="bg-ink px-5 py-3 text-[13px] font-black uppercase tracking-[0.1em] text-white transition hover:bg-signal" type="submit">Request a Quote</button>
+    </div>
+  </form>
+
+  <aside class="border border-line bg-mist p-6">
+    <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-signal">Response path</p>
+    <h2 class="mt-3 text-[28px] font-semibold leading-tight text-ink">What to include for a useful quote.</h2>
+    <ul class="mt-6 space-y-4 text-[14px] leading-6 text-graphite">
+      <li><strong class="text-ink">Product:</strong> sock type, cuff height, sizing, and target use.</li>
+      <li><strong class="text-ink">Branding:</strong> logo files, colors, packaging, or private-label needs.</li>
+      <li><strong class="text-ink">Order:</strong> quantity range, sample request, destination, and deadline.</li>
+      <li><strong class="text-ink">Documents:</strong> list any material sheets, test files, or compliance needs early.</li>
+    </ul>
+  </aside>
+</div>

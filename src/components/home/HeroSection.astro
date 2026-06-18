@@ -1,0 +1,43 @@
+---
+import { buyerTypes } from "@/data/content";
+---
+
+<section class="bg-paper text-ink">
+  <div class="brand-hero relative overflow-hidden">
+    <div class="brand-hero__photo" aria-hidden="true"></div>
+    <div class="brand-hero__shade" aria-hidden="true"></div>
+
+    <div class="relative z-10 mx-auto flex min-h-[calc(92svh-76px)] max-w-[1680px] flex-col justify-end px-5 pb-10 pt-20 sm:px-8 lg:px-12 lg:pb-12">
+      <div class="max-w-[1180px]">
+        <p class="text-[11px] font-black uppercase tracking-[0.24em] text-white/76">B2B cycling sock supplier</p>
+        <h1 class="mt-4 max-w-[820px] text-[42px] font-semibold leading-[0.98] tracking-normal text-white sm:text-[64px] lg:text-[78px]">
+          Custom cycling socks for brands, teams, and private label.
+        </h1>
+        <div class="mt-6 flex max-w-[760px] flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <p class="max-w-[520px] text-[16px] leading-7 text-white/82 sm:text-[18px]">
+            A clean RFQ path for custom logo, team, wholesale, and OEM sock programs.
+          </p>
+          <div class="flex shrink-0 gap-3">
+            <a href="/request-a-quote?source=campaign-hero" class="inline-flex min-h-12 items-center justify-center rounded-none bg-white px-6 text-[13px] font-black uppercase tracking-[0.1em] text-ink transition hover:bg-[#18a058] hover:text-white">
+              Get a Free Quote
+            </a>
+            <a href="/products" class="inline-flex min-h-12 items-center justify-center rounded-none border border-white/58 px-6 text-[13px] font-black uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white hover:text-ink">
+              What We Offer
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-y border-line bg-white">
+    <div class="mx-auto grid max-w-[1680px] px-5 sm:grid-cols-5 sm:px-8 lg:px-12">
+      {buyerTypes.map((buyer) => (
+        <a href={`/solutions/${buyer.slug}`} class="group border-line py-5 transition hover:bg-mist sm:border-r sm:px-4 lg:px-6 last:sm:border-r-0">
+          <span class="block text-[11px] font-black uppercase tracking-[0.12em] text-ink">{buyer.label}</span>
+          <span class="mt-2 block text-[12px] leading-5 text-steel group-hover:text-graphite">{buyer.note}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

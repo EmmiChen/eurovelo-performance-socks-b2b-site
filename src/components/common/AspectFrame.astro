@@ -1,0 +1,6 @@
+---
+const { ratio = "16/10", className = "" } = Astro.props;
+---
+<div class={`relative w-full overflow-hidden rounded-[8px] border border-line bg-white ${className}`.trim()} style={`aspect-ratio:${ratio};`}>
+  <slot />
+</div>

@@ -1,0 +1,24 @@
+---
+import AssetFigure from "@/components/common/AssetFigure.astro";
+import Container from "@/components/common/Container.astro";
+import SectionHeader from "@/components/common/SectionHeader.astro";
+import { solutions } from "@/data/content";
+import { getAsset } from "@/data/site";
+---
+<section class="border-y border-line bg-white py-16">
+  <Container>
+    <SectionHeader kicker="Buyer paths" title="Five B2B routes, one RFQ-first system" body="Each buyer route frames the information procurement teams usually need before sampling." />
+    <div class="mt-9 grid gap-5 lg:grid-cols-5">
+      {solutions.map((solution) => (
+        <article class="rounded-[8px] border border-line bg-paper">
+          <AssetFigure asset={getAsset(solution.assetSlot)} />
+          <div class="p-4">
+            <h3 class="text-[17px] font-semibold text-ink">{solution.title}</h3>
+            <p class="mt-2 text-[13px] leading-5 text-steel">{solution.summary}</p>
+            <a class="mt-4 inline-flex text-[13px] font-semibold text-signal" href={`/solutions/${solution.slug}`}>View route</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Container>
+</section>

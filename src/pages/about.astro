@@ -1,0 +1,29 @@
+---
+import Container from "@/components/common/Container.astro";
+import PageHero from "@/components/common/PageHero.astro";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import { siteTitle } from "@/utils/seo";
+---
+<BaseLayout title={siteTitle("About")} description="About EuroVelo and its B2B cycling sock programs for brands, teams, distributors, and private-label buyers." canonical="/about">
+  <PageHero
+    kicker="About"
+    title="Custom cycling sock programs for serious buyers."
+    body="EuroVelo helps brands, teams, distributors, and private-label buyers organize product direction, samples, packaging, and RFQ details in one clear path."
+    secondaryHref="/manufacturing-quality"
+    secondaryLabel="Quality approach"
+  />
+  <section class="bg-paper py-16">
+    <Container className="grid gap-5 lg:grid-cols-3">
+      {[
+        ["Clear RFQ path", "We collect the inputs buyers actually need: product type, quantity range, artwork, packaging, and timeline."],
+        ["Buyer-ready programs", "The site supports brand lines, team orders, event merchandise, wholesale, and private-label planning."],
+        ["Proof-aware process", "Quality, sample, and document needs are handled as part of the quote and approval workflow."]
+      ].map(([title, body]) => (
+        <article class="rounded-[8px] border border-line bg-white p-6">
+          <h2 class="text-[24px] font-semibold text-ink">{title}</h2>
+          <p class="mt-3 text-[15px] leading-7 text-graphite">{body}</p>
+        </article>
+      ))}
+    </Container>
+  </section>
+</BaseLayout>

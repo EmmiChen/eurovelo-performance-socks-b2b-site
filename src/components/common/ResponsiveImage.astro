@@ -1,0 +1,12 @@
+---
+const { src, alt, width, height, className = "", loading = "lazy", priority = false } = Astro.props;
+---
+<img
+  src={src}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={priority ? "eager" : loading}
+  decoding="async"
+  class={`h-full w-full object-cover ${className}`.trim()}
+/>

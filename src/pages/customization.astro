@@ -1,0 +1,18 @@
+---
+import CustomizationMatrix from "@/components/home/CustomizationMatrix.astro";
+import RFQSampleWorkflow from "@/components/home/RFQSampleWorkflow.astro";
+import PageHero from "@/components/common/PageHero.astro";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import { siteTitle } from "@/utils/seo";
+---
+<BaseLayout title={siteTitle("Customization")} description="Customization options for B2B cycling sock RFQs, including artwork, color, size, packaging, samples, and timeline planning." canonical="/customization">
+  <PageHero
+    kicker="Customization"
+    title="Shape the product before production starts."
+    body="Bring finished artwork or an early idea. We help organize logo placement, color direction, sizing, packaging, samples, and timeline inputs."
+    secondaryHref="/request-a-quote"
+    secondaryLabel="Open RFQ"
+  />
+  <CustomizationMatrix />
+  <RFQSampleWorkflow />
+</BaseLayout>

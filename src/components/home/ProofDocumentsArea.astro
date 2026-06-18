@@ -1,0 +1,28 @@
+---
+import AssetFigure from "@/components/common/AssetFigure.astro";
+import Container from "@/components/common/Container.astro";
+import SectionHeader from "@/components/common/SectionHeader.astro";
+import StatusBadge from "@/components/common/StatusBadge.astro";
+import { proofDocs } from "@/data/content";
+import { getAsset } from "@/data/site";
+import { proofLabel, visibleProofDocs } from "@/utils/proof";
+---
+<section class="border-y border-line bg-white py-16">
+  <Container className="grid gap-9 lg:grid-cols-[1fr_0.9fr]">
+    <div>
+      <SectionHeader kicker="Proof states" title="Trust content is explicit about what is known" body="Documents are only represented according to their current publication and proof state." />
+      <div class="mt-7 space-y-3">
+        {visibleProofDocs(proofDocs).map((doc) => (
+          <article class="rounded-[8px] border border-line bg-paper p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-[16px] font-semibold text-ink">{doc.title}</h3>
+              <StatusBadge label={proofLabel(doc.state)} tone={doc.state === "verified" ? "success" : doc.state === "not_supplied" ? "muted" : "neutral"} />
+            </div>
+            <p class="mt-2 text-[13px] leading-5 text-steel">{doc.publicSummary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+    <AssetFigure asset={getAsset("proof-documents-placeholder")} />
+  </Container>
+</section>

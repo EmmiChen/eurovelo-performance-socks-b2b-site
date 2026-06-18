@@ -1,0 +1,193 @@
+---
+const actions = [
+  { label: "Start an RFQ", href: "/request-a-quote?source=redesign-hero" },
+  { label: "View Products", href: "/products" }
+];
+---
+
+<section class="rv-hero" aria-label="EuroVelo custom cycling socks hero">
+  <div class="rv-hero__notice">sample review, private label, team programs</div>
+
+  <div class="rv-hero__content">
+    <p class="rv-hero__kicker">B2B cycling sock supplier</p>
+    <h1>Custom cycling socks built for retail, teams, and sourcing programs.</h1>
+    <p class="rv-hero__copy">
+      A sharper RFQ path for logo socks, OEM packaging, club orders, and repeat wholesale programs.
+    </p>
+
+    <div class="rv-hero__actions" aria-label="Hero calls to action">
+      {actions.map((action) => (
+        <a href={action.href} class="rv-hero__button">{action.label}</a>
+      ))}
+    </div>
+
+    <div class="rv-hero__proof">
+      <span>Artwork can be ready, draft, or not started.</span>
+      <span>Material and proof documents reviewed by request.</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rv-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-height: calc(94svh - var(--header-h, 76px));
+    place-items: end center;
+    overflow: hidden;
+    padding: clamp(90px, 13vh, 140px) 24px clamp(42px, 7vh, 72px);
+    background:
+      linear-gradient(180deg, rgb(0 0 0 / 14%) 0%, rgb(0 0 0 / 24%) 45%, rgb(0 0 0 / 72%) 100%),
+      url("https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=2400&q=82") center / cover no-repeat;
+    color: #fff;
+  }
+
+  .rv-hero::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgb(16 20 23 / 48%) 0%, rgb(16 20 23 / 8%) 44%, rgb(16 20 23 / 42%) 100%),
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 8%) 0 1px, transparent 1px 112px);
+    content: "";
+  }
+
+  .rv-hero__notice {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    z-index: 1;
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(255 255 255 / 34%);
+    background: rgb(16 20 23 / 72%);
+    padding: 0 18px;
+    color: rgb(255 255 255 / 88%);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .rv-hero__content {
+    display: grid;
+    width: min(780px, 100%);
+    justify-items: center;
+    gap: 16px;
+    text-align: center;
+    text-shadow: 0 14px 34px rgb(0 0 0 / 38%);
+  }
+
+  .rv-hero__kicker {
+    margin: 0;
+    color: rgb(255 255 255 / 78%);
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .rv-hero h1 {
+    max-width: 840px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(38px, 6.4vw, 86px);
+    font-weight: 850;
+    line-height: 0.95;
+    letter-spacing: 0;
+  }
+
+  .rv-hero__copy {
+    max-width: 610px;
+    margin: 0;
+    color: rgb(255 255 255 / 82%);
+    font-size: clamp(15px, 1.5vw, 19px);
+    font-weight: 650;
+    line-height: 1.55;
+  }
+
+  .rv-hero__actions {
+    display: flex;
+    width: min(520px, 100%);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .rv-hero__button {
+    display: inline-flex;
+    min-height: 52px;
+    min-width: min(230px, 100%);
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(255 255 255 / 82%);
+    background: rgb(255 255 255 / 94%);
+    color: #101417;
+    font-size: 13px;
+    font-weight: 950;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 16px 34px rgb(0 0 0 / 20%);
+    transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+  }
+
+  .rv-hero__button:nth-child(2) {
+    background: rgb(16 20 23 / 58%);
+    color: #fff;
+  }
+
+  .rv-hero__button:hover {
+    transform: translateY(-2px);
+    background: #18a058;
+    color: #fff;
+  }
+
+  .rv-hero__proof {
+    display: flex;
+    max-width: min(720px, 100%);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: rgb(255 255 255 / 84%);
+    font-size: 12px;
+    font-weight: 750;
+  }
+
+  .rv-hero__proof span {
+    border: 1px solid rgb(255 255 255 / 24%);
+    background: rgb(255 255 255 / 10%);
+    padding: 8px 10px;
+    backdrop-filter: blur(12px);
+  }
+
+  @media (max-width: 720px) {
+    .rv-hero {
+      min-height: 720px;
+      padding: 80px 18px 34px;
+      background-position: center top;
+    }
+
+    .rv-hero h1 {
+      font-size: clamp(36px, 12vw, 54px);
+      line-height: 0.98;
+    }
+
+    .rv-hero__button {
+      width: 100%;
+      min-height: 50px;
+    }
+
+    .rv-hero__notice {
+      top: 12px;
+      width: calc(100% - 28px);
+      font-size: 10px;
+    }
+  }
+</style>

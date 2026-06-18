@@ -1,0 +1,47 @@
+---
+const tiles = [
+  {
+    title: "Team Custom Socks",
+    eyebrow: "Club colors, race kits, sponsor packs",
+    href: "/products/custom-team-socks",
+    theme: "tile-team",
+    image: "https://images.unsplash.com/photo-1723691074669-3ef7e3673213?fm=jpg&q=78&w=1600&auto=format&fit=crop"
+  },
+  {
+    title: "OEM Private Label",
+    eyebrow: "Retail sleeves, bulk packs, repeat programs",
+    href: "/products/oem-private-label",
+    theme: "tile-oem",
+    image: "https://images.unsplash.com/photo-1630837045253-a9bf26e51f02?fm=jpg&q=78&w=1600&auto=format&fit=crop"
+  },
+  {
+    title: "Road Performance",
+    eyebrow: "Lightweight crew socks for road lines",
+    href: "/products/road-cycling-socks",
+    theme: "tile-road",
+    image: "https://images.unsplash.com/photo-1628230969669-09c8fa54589a?fm=jpg&q=78&w=1600&auto=format&fit=crop"
+  }
+];
+---
+
+<section class="bg-paper px-4 py-14 sm:px-7 lg:px-10 lg:py-20">
+  <div class="mx-auto mb-9 flex max-w-[1760px] items-end justify-between gap-6">
+    <div>
+      <p class="text-[12px] font-black uppercase tracking-[0.18em] text-signal">What we offer</p>
+      <h2 class="mt-2 text-[34px] font-semibold leading-tight text-ink sm:text-[48px]">What we offer.</h2>
+    </div>
+    <a href="/request-a-quote" class="hidden border border-ink px-5 py-3 text-[12px] font-black uppercase tracking-[0.12em] text-ink hover:bg-ink hover:text-white sm:inline-flex">Start RFQ</a>
+  </div>
+  <div class="mx-auto grid max-w-[1760px] gap-4 lg:grid-cols-3">
+    {tiles.map((tile) => (
+      <a href={tile.href} class={`campaign-tile group ${tile.theme}`} style={`--tile-photo: url('${tile.image}')`}>
+        <span class="campaign-tile-art" aria-hidden="true"></span>
+        <span class="relative z-10 mt-auto block">
+          <span class="block max-w-sm text-[13px] font-semibold leading-5 text-graphite">{tile.eyebrow}</span>
+          <span class="mt-2 block text-[27px] font-semibold leading-tight text-ink sm:text-[32px]">{tile.title}</span>
+          <span class="mt-5 inline-flex border border-line bg-white px-5 py-3 text-[12px] font-black uppercase tracking-[0.1em] text-ink transition group-hover:border-signal group-hover:text-signal">Learn more</span>
+        </span>
+      </a>
+    ))}
+  </div>
+</section>

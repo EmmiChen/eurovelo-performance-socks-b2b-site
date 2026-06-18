@@ -1,0 +1,58 @@
+---
+import AssetFigure from "@/components/common/AssetFigure.astro";
+import Container from "@/components/common/Container.astro";
+import PageHero from "@/components/common/PageHero.astro";
+import ProductCard from "@/components/products/ProductCard.astro";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import { productCategories } from "@/data/content";
+import { getAsset } from "@/data/site";
+import { siteTitle } from "@/utils/seo";
+
+export function getStaticPaths() {
+  return productCategories.map((category) => ({ params: { slug: category.slug }, props: { category } }));
+}
+
+const { category } = Astro.props;
+const related = productCategories.filter((item) => item.slug !== category.slug);
+---
+<BaseLayout title={siteTitle(category.name)} description={category.short} canonical={`/products/${category.slug}`}>
+  <PageHero
+    kicker="Product detail"
+    title={category.name}
+    body={category.short}
+    primaryHref={`/request-a-quote?product=${category.slug}`}
+    primaryLabel="Request this product"
+    secondaryHref="/products"
+    secondaryLabel="All products"
+  />
+  <section class="bg-paper py-16">
+    <Container className="grid gap-9 lg:grid-cols-[0.95fr_1.05fr]">
+      <AssetFigure asset={getAsset(category.assetSlot)} />
+      <div class="rounded-[8px] border border-line bg-white p-6">
+        <h2 class="text-[30px] font-semibold text-ink">Specification scope</h2>
+        <dl class="mt-6 grid gap-4 text-[15px] text-graphite sm:grid-cols-2">
+          <div><dt class="font-semibold text-ink">Intended use</dt><dd class="mt-1">{category.intendedUse}</dd></div>
+          <div><dt class="font-semibold text-ink">Material notes</dt><dd class="mt-1">{category.materialNotes}</dd></div>
+          <div><dt class="font-semibold text-ink">Size range</dt><dd class="mt-1">{category.sizeRange}</dd></div>
+          <div><dt class="font-semibold text-ink">Packaging</dt><dd class="mt-1">{category.packaging}</dd></div>
+        </dl>
+        <h3 class="mt-8 text-[18px] font-semibold text-ink">RFQ details to confirm</h3>
+        <ul class="mt-4 space-y-3 text-[15px] leading-6 text-graphite">
+          {category.details.map((detail) => <li class="rounded-[6px] bg-mist p-3">{detail}</li>)}
+        </ul>
+        <h3 class="mt-8 text-[18px] font-semibold text-ink">Quote notes</h3>
+        <ul class="mt-4 space-y-3 text-[15px] leading-6 text-graphite">
+          {category.proofNotes.map((note) => <li class="rounded-[6px] border border-line p-3">{note}</li>)}
+        </ul>
+      </div>
+    </Container>
+  </section>
+  <section class="border-t border-line bg-white py-16">
+    <Container>
+      <h2 class="text-[30px] font-semibold text-ink">Related product paths</h2>
+      <div class="mt-7 grid gap-5 lg:grid-cols-2">
+        {related.map((item) => <ProductCard category={item} />)}
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

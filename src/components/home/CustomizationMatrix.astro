@@ -1,0 +1,22 @@
+---
+import AssetFigure from "@/components/common/AssetFigure.astro";
+import Container from "@/components/common/Container.astro";
+import SectionHeader from "@/components/common/SectionHeader.astro";
+import { customizationOptions, getAsset } from "@/data/site";
+---
+<section class="border-y border-line bg-white py-16">
+  <Container className="grid gap-9 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+    <div>
+      <SectionHeader kicker="Customization" title="Configurable, but not vague" body="The RFQ captures uncertainty instead of forcing buyers to invent finished specs." />
+      <div class="mt-8 grid gap-3 sm:grid-cols-2">
+        {customizationOptions.map((item) => (
+          <div class="rounded-[8px] border border-line bg-paper p-4">
+            <h3 class="text-[15px] font-semibold text-ink">{item.label}</h3>
+            <p class="mt-2 text-[13px] leading-5 text-steel">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <AssetFigure asset={getAsset("customization-matrix-visual")} />
+  </Container>
+</section>

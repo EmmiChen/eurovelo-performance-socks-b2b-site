@@ -1,0 +1,38 @@
+---
+import Footer from "./Footer.astro";
+import SiteHeader from "./SiteHeader.astro";
+import "@/styles/global.css";
+import { absoluteUrl, siteTitle } from "@/utils/seo";
+const {
+  title,
+  description,
+  canonical = "/",
+  noindex = false
+} = Astro.props as { title?: string; description?: string; canonical?: string; noindex?: boolean };
+const resolvedTitle = title ?? siteTitle();
+const resolvedDescription = description ?? "Premium B2B cycling performance socks for RFQ-led procurement buyers in Europe and the US.";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{resolvedTitle}</title>
+    <meta name="description" content={resolvedDescription} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={absoluteUrl(canonical)} />
+    <meta property="og:title" content={resolvedTitle} />
+    <meta property="og:description" content={resolvedDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={absoluteUrl(canonical)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <SiteHeader />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

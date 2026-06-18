@@ -1,0 +1,11 @@
+---
+const { primaryHref, primaryLabel, secondaryHref, secondaryLabel } = Astro.props;
+---
+<div class="flex flex-col gap-3 sm:flex-row">
+  <a class="inline-flex items-center justify-center rounded-[6px] bg-signal px-5 py-3 text-[15px] font-semibold text-white transition hover:bg-[#aa3025]" href={primaryHref}>
+    {primaryLabel}
+  </a>
+  <a class="inline-flex items-center justify-center rounded-[6px] border border-line bg-white px-5 py-3 text-[15px] font-semibold text-ink transition hover:border-ink/30" href={secondaryHref}>
+    {secondaryLabel}
+  </a>
+</div>

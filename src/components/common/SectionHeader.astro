@@ -1,0 +1,8 @@
+---
+const { kicker, title, body, align = "left" } = Astro.props;
+---
+<header class={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}>
+  {kicker && <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-signal">{kicker}</p>}
+  <h2 class="mt-2 text-[28px] font-semibold leading-[1.08] text-ink sm:text-[34px]">{title}</h2>
+  {body && <p class="mt-3 text-[16px] leading-7 text-graphite sm:text-[17px]">{body}</p>}
+</header>

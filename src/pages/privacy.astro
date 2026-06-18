@@ -1,0 +1,17 @@
+---
+import Container from "@/components/common/Container.astro";
+import PageHero from "@/components/common/PageHero.astro";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import { siteTitle } from "@/utils/seo";
+---
+<BaseLayout title={siteTitle("Privacy")} description="Privacy policy placeholder for EuroVelo RFQ and contact forms." canonical="/privacy" noindex>
+  <PageHero kicker="Privacy" title="Privacy policy placeholder for legal review." body="Final legal and regional privacy requirements should be approved before public release." />
+  <section class="bg-paper py-16">
+    <Container className="max-w-[900px]">
+      <div class="rounded-[8px] border border-line bg-white p-6 text-[16px] leading-7 text-graphite">
+        <p>The RFQ and contact forms are prepared for buyer inquiries. Production submission, storage, and retention rules should be connected to an approved business process before launch.</p>
+        <p class="mt-4">Before release, the site needs approved privacy text covering collection, storage, retention, upload handling, international transfer, and contact rights for target markets.</p>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

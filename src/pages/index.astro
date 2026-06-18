@@ -1,0 +1,20 @@
+---
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import RedesignHero from "@/components/home-redesign/RedesignHero.astro";
+import RedesignProductSplit from "@/components/home-redesign/RedesignProductSplit.astro";
+import RedesignProcess from "@/components/home-redesign/RedesignProcess.astro";
+import RedesignFaq from "@/components/home-redesign/RedesignFaq.astro";
+import RFQSection from "@/components/home/RFQSection.astro";
+import WhyPartnerSection from "@/components/home/WhyPartnerSection.astro";
+import StandardsSection from "@/components/home/StandardsSection.astro";
+import { siteTitle } from "@/utils/seo";
+---
+<BaseLayout title={siteTitle()} canonical="/">
+  <RedesignHero />
+  <RedesignProductSplit />
+  <WhyPartnerSection />
+  <RedesignProcess />
+  <StandardsSection />
+  <RFQSection />
+  <RedesignFaq />
+</BaseLayout>

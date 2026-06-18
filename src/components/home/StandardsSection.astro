@@ -1,0 +1,23 @@
+---
+import Container from "@/components/common/Container.astro";
+
+const items = ["Material sheets", "Sample approval", "Packing review", "Quality checkpoints", "Certification request"];
+---
+<section class="bg-mist py-14 lg:py-20">
+  <Container>
+    <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div>
+        <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-signal">Quality you can rely on</p>
+        <h2 class="mt-3 text-[32px] font-semibold leading-tight text-ink sm:text-[46px]">Documentation stays honest.</h2>
+        <p class="mt-4 max-w-xl text-[16px] leading-7 text-graphite">
+          Certificates and factory proof are not invented on the page. Buyers can request the files needed for their market during RFQ.
+        </p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {items.map((item) => (
+          <div class="border border-line bg-white px-5 py-4 text-[14px] font-semibold text-ink">{item}</div>
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,16 @@
+---
+import Container from "@/components/common/Container.astro";
+import { buyerTypes } from "@/data/content";
+---
+<section class="border-b border-line bg-white py-8" aria-label="Buyer paths">
+  <Container>
+    <div class="grid gap-3 md:grid-cols-5">
+      {buyerTypes.map((buyer) => (
+        <a href={`/solutions/${buyer.slug}`} class="rounded-[8px] border border-line bg-paper p-4 transition hover:border-ink/30 hover:bg-mist">
+          <span class="block text-[15px] font-semibold text-ink">{buyer.label}</span>
+          <span class="mt-2 block text-[13px] leading-5 text-steel">{buyer.note}</span>
+        </a>
+      ))}
+    </div>
+  </Container>
+</section>

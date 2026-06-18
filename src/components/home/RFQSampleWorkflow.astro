@@ -1,0 +1,23 @@
+---
+import Container from "@/components/common/Container.astro";
+const steps = ["Inquiry", "Design / Proposal", "Sample review", "Production plan", "Quality check", "Delivery handoff"];
+---
+<section class="bg-white py-16 text-ink">
+  <Container>
+    <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-signal">RFQ workflow</p>
+        <h2 class="mt-3 text-[34px] font-semibold leading-tight">Customize first, commit after review.</h2>
+        <p class="mt-4 text-[16px] leading-7 text-graphite">Logo placement, color direction, packaging, and sample needs are collected early so the quote can stay practical.</p>
+      </div>
+      <ol class="grid gap-3 sm:grid-cols-3">
+        {steps.map((step, index) => (
+          <li class="border border-line bg-paper p-4">
+            <span class="text-[12px] font-semibold text-signal">0{index + 1}</span>
+            <span class="mt-3 block text-[17px] font-semibold">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Container>
+</section>

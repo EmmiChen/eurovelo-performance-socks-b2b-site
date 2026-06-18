@@ -1,0 +1,18 @@
+---
+const stats = [
+  { value: "Custom", label: "Logo, color, cuff and packaging" },
+  { value: "Sample", label: "Approval path before bulk order" },
+  { value: "B2B", label: "Brands, teams, distributors and OEM" },
+  { value: "Docs", label: "Material and quality files on request" }
+];
+---
+<section class="border-y border-line bg-white">
+  <div class="mx-auto grid max-w-[1680px] sm:grid-cols-2 lg:grid-cols-4">
+    {stats.map((item) => (
+      <div class="border-b border-line px-5 py-6 sm:border-r sm:px-8 lg:border-b-0">
+        <p class="text-[26px] font-semibold leading-none text-ink">{item.value}</p>
+        <p class="mt-2 max-w-[260px] text-[13px] leading-5 text-steel">{item.label}</p>
+      </div>
+    ))}
+  </div>
+</section>

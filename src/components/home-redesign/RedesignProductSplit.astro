@@ -1,0 +1,211 @@
+---
+const products = [
+  {
+    label: "Retail range",
+    title: "Road",
+    href: "/products/road-cycling-socks",
+    image: "/assets/category/category-road-cycling-sock.svg",
+    alt: "Road cycling sock category graphic"
+  },
+  {
+    label: "Team program",
+    title: "Custom",
+    href: "/products/custom-team-socks",
+    image: "/assets/category/category-team-custom-sock.svg",
+    alt: "Custom team cycling sock category graphic"
+  }
+];
+---
+
+<section class="rv-products" aria-label="Product category entry">
+  <a class="rv-products__brand" href="/products" aria-label="EuroVelo product library">
+    <div>
+      <p>Product library</p>
+      <h2>VELOKNIT</h2>
+      <span>performance socks for RFQ-led buyers</span>
+    </div>
+  </a>
+
+  {products.map((product) => (
+    <a class="rv-products__tile" href={product.href} aria-label={`View ${product.title} cycling socks`}>
+      <img src={product.image} alt={product.alt} loading="lazy" />
+      <span class="rv-products__shade"></span>
+      <span class="rv-products__copy">
+        <small>{product.label}</small>
+        <strong>{product.title}</strong>
+        <em>View category</em>
+      </span>
+    </a>
+  ))}
+</section>
+
+<style>
+  .rv-products {
+    display: grid;
+    min-height: 660px;
+    grid-template-columns: minmax(340px, 1.7fr) repeat(2, minmax(240px, 1fr));
+    overflow: hidden;
+    background: #101417;
+    color: #fff;
+  }
+
+  .rv-products__brand,
+  .rv-products__tile {
+    position: relative;
+    display: grid;
+    min-height: inherit;
+    overflow: hidden;
+    color: inherit;
+  }
+
+  .rv-products__brand {
+    place-items: center;
+    border-right: 1px solid rgb(255 255 255 / 16%);
+    background:
+      linear-gradient(135deg, #0f2f31 0%, #18a058 52%, #101417 100%),
+      #18a058;
+    text-align: center;
+  }
+
+  .rv-products__brand::after {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 6%) 0 1px, transparent 1px 8px),
+      linear-gradient(90deg, transparent 0 88%, rgb(0 0 0 / 16%) 100%);
+    content: "";
+  }
+
+  .rv-products__brand div {
+    position: relative;
+    z-index: 1;
+    width: min(680px, calc(100% - 64px));
+  }
+
+  .rv-products__brand p {
+    margin: 0 0 18px;
+    color: rgb(255 255 255 / 74%);
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .rv-products__brand h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(58px, 7.1vw, 112px);
+    font-weight: 950;
+    line-height: 0.86;
+    letter-spacing: 0;
+  }
+
+  .rv-products__brand span {
+    display: block;
+    margin-top: 26px;
+    color: rgb(255 255 255 / 88%);
+    font-size: clamp(17px, 1.6vw, 28px);
+    font-weight: 760;
+    line-height: 1.2;
+  }
+
+  .rv-products__tile {
+    place-items: center;
+    background: #f4f7f5;
+  }
+
+  .rv-products__tile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 520ms ease;
+  }
+
+  .rv-products__tile:hover img {
+    transform: scale(1.04);
+  }
+
+  .rv-products__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(0 0 0 / 5%) 0%, rgb(0 0 0 / 58%) 100%);
+  }
+
+  .rv-products__copy {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    padding: 28px;
+    text-align: center;
+  }
+
+  .rv-products__copy small {
+    color: rgb(255 255 255 / 84%);
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .rv-products__copy strong {
+    color: #fff;
+    font-size: clamp(34px, 4vw, 58px);
+    font-weight: 950;
+    line-height: 0.95;
+    letter-spacing: 0;
+    text-shadow: 0 12px 26px rgb(0 0 0 / 32%);
+    text-transform: uppercase;
+  }
+
+  .rv-products__copy em {
+    display: inline-grid;
+    min-height: 58px;
+    min-width: 190px;
+    place-items: center;
+    background: #fff;
+    color: #101417;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 950;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+  }
+
+  .rv-products__tile:hover .rv-products__copy em {
+    transform: translateY(-3px);
+    background: #101417;
+    color: #fff;
+  }
+
+  @media (max-width: 980px) {
+    .rv-products {
+      min-height: auto;
+      grid-template-columns: 1fr;
+    }
+
+    .rv-products__brand,
+    .rv-products__tile {
+      min-height: 430px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .rv-products__brand,
+    .rv-products__tile {
+      min-height: 360px;
+    }
+
+    .rv-products__brand div {
+      width: min(100% - 36px, 620px);
+    }
+
+    .rv-products__copy em {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+</style>

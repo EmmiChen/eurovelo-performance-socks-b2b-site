@@ -1,0 +1,22 @@
+---
+import type { AssetSlot } from "@/data/types";
+const { asset, className = "", priority = false } = Astro.props as {
+  asset: AssetSlot;
+  className?: string;
+  priority?: boolean;
+};
+---
+<figure class={`overflow-hidden rounded-[8px] border border-line bg-mist ${className}`.trim()}>
+  <img
+    src={asset.path}
+    alt={asset.alt}
+    width={asset.width}
+    height={asset.height}
+    loading={priority ? "eager" : "lazy"}
+    decoding="async"
+    class="h-full w-full object-cover"
+  />
+  <figcaption class="border-t border-line bg-white px-4 py-3 text-[12px] leading-5 text-steel">
+    {asset.authenticityBoundary}
+  </figcaption>
+</figure>

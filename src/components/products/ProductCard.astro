@@ -1,0 +1,23 @@
+---
+import AssetFigure from "@/components/common/AssetFigure.astro";
+import { getAsset } from "@/data/site";
+import type { ProductCategory } from "@/data/types";
+
+const { category } = Astro.props as { category: ProductCategory };
+---
+<article class="rounded-[8px] border border-line bg-white">
+  <AssetFigure asset={getAsset(category.assetSlot)} />
+  <div class="p-5">
+    <h2 class="text-[24px] font-semibold text-ink">{category.name}</h2>
+    <p class="mt-2 text-[15px] leading-6 text-graphite">{category.short}</p>
+    <dl class="mt-5 grid gap-3 text-[13px] text-steel">
+      <div><dt class="font-semibold text-ink">Use case</dt><dd>{category.intendedUse}</dd></div>
+      <div><dt class="font-semibold text-ink">Sizing</dt><dd>{category.sizeRange}</dd></div>
+      <div><dt class="font-semibold text-ink">Packaging</dt><dd>{category.packaging}</dd></div>
+    </dl>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a class="inline-flex rounded-[6px] bg-signal px-4 py-2.5 text-[14px] font-semibold text-white" href={`/request-a-quote?product=${category.slug}`}>Request quote</a>
+      <a class="inline-flex rounded-[6px] border border-line px-4 py-2.5 text-[14px] font-semibold text-ink" href={`/products/${category.slug}`}>Details</a>
+    </div>
+  </div>
+</article>

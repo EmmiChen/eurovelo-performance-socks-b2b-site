@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Technical product board for premium cycling socks</title>
+  <desc id="desc">Code-native business visual showing sock silhouettes, material swatches, packaging notes, and proof-state labels.</desc>
+  <rect width="1600" height="1000" fill="#fffdfa"/>
+  <rect x="80" y="72" width="1440" height="856" rx="32" fill="#f4f6f7" stroke="#d9dee2" stroke-width="4"/>
+  <path d="M452 226c70 54 100 128 86 224l-35 242c-10 67-70 113-137 103l-54-8c-69-10-116-75-103-144l42-220c17-90 69-158 155-205z" fill="#121417"/>
+  <path d="M610 246c82 35 132 96 150 183l45 220c14 68-30 135-98 150l-55 12c-68 15-136-28-151-96l-53-238c-20-91 3-168 69-231z" fill="#c93a2d"/>
+  <path d="M342 354c46 27 105 35 169 14" fill="none" stroke="#fffdfa" stroke-width="18" stroke-linecap="round"/>
+  <path d="M575 360c49 14 105 5 165-27" fill="none" stroke="#fffdfa" stroke-width="18" stroke-linecap="round"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#121417">
+    <text x="930" y="218" font-size="56" font-weight="700">EuroVelo B2B Sock Program</text>
+    <text x="930" y="282" font-size="28" fill="#2d3339">RFQ-first product board, not production proof.</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">
+    <rect x="930" y="350" width="160" height="116" rx="18" fill="#121417"/><text x="960" y="417" fill="#fffdfa">KNIT</text>
+    <rect x="1120" y="350" width="160" height="116" rx="18" fill="#155e75"/><text x="1149" y="417" fill="#fffdfa">COLOR</text>
+    <rect x="1310" y="350" width="160" height="116" rx="18" fill="#3f6b53"/><text x="1339" y="417" fill="#fffdfa">PACK</text>
+  </g>
+  <g fill="none" stroke="#67717b" stroke-width="3">
+    <path d="M930 560h540"/><path d="M930 640h540"/><path d="M930 720h540"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="28" fill="#2d3339">
+    <text x="930" y="536">1. Share category, artwork status, quantity range</text>
+    <text x="930" y="616">2. Confirm material, size, packaging, proof needs</text>
+    <text x="930" y="696">3. Review sample path before production commitment</text>
+    <text x="930" y="810" font-size="22" fill="#67717b">Illustration only. No fake factory, certificate, or customer evidence.</text>
+  </g>
+</svg>

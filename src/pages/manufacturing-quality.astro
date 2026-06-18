@@ -1,0 +1,18 @@
+---
+import ManufacturingQualityProcess from "@/components/home/ManufacturingQualityProcess.astro";
+import ProofDocumentsArea from "@/components/home/ProofDocumentsArea.astro";
+import PageHero from "@/components/common/PageHero.astro";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import { siteTitle } from "@/utils/seo";
+---
+<BaseLayout title={siteTitle("Manufacturing & Quality")} description="Manufacturing and quality workflow for custom B2B cycling sock programs." canonical="/manufacturing-quality">
+  <PageHero
+    kicker="Manufacturing & quality"
+    title="A simple quality path from sample to delivery."
+    body="Review the checkpoints that shape a cleaner custom sock program: RFQ intake, sample approval, production planning, packing review, and document requests."
+    secondaryHref="/resources/proof-states"
+    secondaryLabel="Proof-state guide"
+  />
+  <ManufacturingQualityProcess />
+  <ProofDocumentsArea />
+</BaseLayout>

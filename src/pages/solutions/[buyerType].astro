@@ -1,0 +1,43 @@
+---
+import AssetFigure from "@/components/common/AssetFigure.astro";
+import Container from "@/components/common/Container.astro";
+import PageHero from "@/components/common/PageHero.astro";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import { productCategories, solutions } from "@/data/content";
+import { getAsset } from "@/data/site";
+import { siteTitle } from "@/utils/seo";
+
+export function getStaticPaths() {
+  return solutions.map((solution) => ({ params: { buyerType: solution.slug }, props: { solution } }));
+}
+
+const { solution } = Astro.props;
+---
+<BaseLayout title={siteTitle(solution.title)} description={solution.summary} canonical={`/solutions/${solution.slug}`}>
+  <PageHero
+    kicker="Buyer solution"
+    title={solution.title}
+    body={solution.summary}
+    primaryHref={`/request-a-quote?buyer=${solution.slug}`}
+    primaryLabel="Start RFQ"
+    secondaryHref="/products"
+    secondaryLabel="View products"
+  />
+  <section class="bg-paper py-16">
+    <Container className="grid gap-9 lg:grid-cols-[1fr_0.9fr]">
+      <div class="rounded-[8px] border border-line bg-white p-6">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-signal">RFQ cue</p>
+        <h2 class="mt-2 text-[32px] font-semibold text-ink">{solution.rfqCue}</h2>
+        <div class="mt-7 grid gap-4">
+          {productCategories.map((category) => (
+            <a href={`/products/${category.slug}`} class="rounded-[8px] border border-line bg-paper p-4 transition hover:border-signal/40">
+              <span class="block text-[17px] font-semibold text-ink">{category.name}</span>
+              <span class="mt-2 block text-[14px] leading-6 text-graphite">{category.short}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <AssetFigure asset={getAsset(solution.assetSlot)} />
+    </Container>
+  </section>
+</BaseLayout>

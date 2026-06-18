@@ -1,0 +1,323 @@
+---
+const categories = [
+  {
+    name: "RFQ",
+    items: [
+      {
+        question: "Can we request a quote before artwork is ready?",
+        answer: "Yes. Share rough direction, brand colors, intended sock type, quantity range, and target market. Artwork can be refined during review."
+      },
+      {
+        question: "What details make a quote faster?",
+        answer: "Product type, approximate quantity, size spread, packaging needs, sample expectations, destination country, and any proof documents your team requires."
+      }
+    ]
+  },
+  {
+    name: "Products",
+    items: [
+      {
+        question: "Which cycling sock programs fit this site?",
+        answer: "Road cycling socks, team socks, club programs, event merchandise, wholesale assortments, and OEM or private-label packaging programs."
+      },
+      {
+        question: "Are materials and construction fixed?",
+        answer: "Material and construction options are reviewed by project so public pages do not overstate unverified performance claims."
+      }
+    ]
+  },
+  {
+    name: "Proof",
+    items: [
+      {
+        question: "Can we request material sheets or compliance documents?",
+        answer: "Yes. List the documents you need in the RFQ. Availability is confirmed during follow-up based on the product, market, and order scope."
+      },
+      {
+        question: "Why are some proof claims not shown publicly?",
+        answer: "The site avoids using factory, certificate, customer, or capacity claims until they are verified and approved for public use."
+      }
+    ]
+  },
+  {
+    name: "Production",
+    items: [
+      {
+        question: "How are samples handled?",
+        answer: "Sampling confirms artwork layout, color direction, fit, packaging notes, and construction before production planning."
+      },
+      {
+        question: "Can you support repeat wholesale programs?",
+        answer: "Yes. Repeat programs can be scoped around assortment logic, packaging rules, replenishment needs, and buyer-specific approval steps."
+      }
+    ]
+  }
+];
+---
+
+<section class="rv-faq" data-rv-faq>
+  <div class="rv-faq__shell">
+    <div class="rv-faq__heading">
+      <p>Buyer questions</p>
+      <h2>RFQ details, proof requests, and custom sock decisions.</h2>
+    </div>
+
+    <div class="rv-faq__tabs" role="tablist" aria-label="FAQ categories">
+      {categories.map((category, index) => (
+        <button
+          class={index === 0 ? "rv-faq__tab active" : "rv-faq__tab"}
+          type="button"
+          role="tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          data-tab-index={index}
+        >
+          {category.name}
+        </button>
+      ))}
+    </div>
+
+    <div class="rv-faq__panels">
+      {categories.map((category, categoryIndex) => (
+        <div class={categoryIndex === 0 ? "rv-faq__panel active" : "rv-faq__panel"} data-panel-index={categoryIndex}>
+          {category.items.map((item, itemIndex) => (
+            <article class={categoryIndex === 0 && itemIndex === 0 ? "rv-faq__item open" : "rv-faq__item"} data-faq-item>
+              <button type="button" class="rv-faq__question" data-faq-question>
+                <span>{itemIndex + 1}. {item.question}</span>
+                <span class="rv-faq__chevron" aria-hidden="true"></span>
+              </button>
+              <div class="rv-faq__answer" data-faq-answer>
+                <p>{item.answer}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const initEuroVeloFaq = () => {
+    document.querySelectorAll<HTMLElement>("[data-rv-faq]").forEach((root) => {
+      if (root.dataset.ready === "true") return;
+      root.dataset.ready = "true";
+
+      const tabs = Array.from(root.querySelectorAll<HTMLElement>("[data-tab-index]"));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-panel-index]"));
+
+      const setTab = (index: number) => {
+        tabs.forEach((tab, tabIndex) => {
+          const active = tabIndex === index;
+          tab.classList.toggle("active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach((panel, panelIndex) => {
+          const active = panelIndex === index;
+          panel.classList.toggle("active", active);
+          if (active) {
+            panel.querySelectorAll("[data-faq-item]").forEach((item, itemIndex) => item.classList.toggle("open", itemIndex === 0));
+          }
+        });
+      };
+
+      tabs.forEach((tab, index) => tab.addEventListener("click", () => setTab(index)));
+
+      root.querySelectorAll("[data-faq-question]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const item = button.closest("[data-faq-item]");
+          item?.classList.toggle("open");
+        });
+      });
+    });
+  };
+
+  initEuroVeloFaq();
+  document.addEventListener("astro:page-load", initEuroVeloFaq);
+</script>
+
+<style>
+  .rv-faq {
+    overflow: hidden;
+    background: #faf9f6;
+    color: #111827;
+  }
+
+  .rv-faq__shell {
+    width: min(1240px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 64px 0;
+  }
+
+  .rv-faq__heading {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .rv-faq__heading p {
+    margin: 0;
+    color: #18a058;
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .rv-faq h2 {
+    max-width: 860px;
+    margin: 0;
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0;
+  }
+
+  .rv-faq__tabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    border: 1px solid #e2e3e7;
+    background: #fffdf9;
+    padding: 8px;
+    scrollbar-width: thin;
+  }
+
+  .rv-faq__tab {
+    flex: 0 0 auto;
+    border: 0;
+    background: transparent;
+    color: #1f2430;
+    cursor: pointer;
+    padding: 13px 18px;
+    font-size: 14px;
+    font-weight: 850;
+    transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  .rv-faq__tab:hover {
+    transform: translateY(-2px);
+  }
+
+  .rv-faq__tab.active {
+    background: #050505;
+    color: #fff;
+  }
+
+  .rv-faq__panels {
+    margin-top: 28px;
+  }
+
+  .rv-faq__panel {
+    display: none;
+    gap: 12px;
+  }
+
+  .rv-faq__panel.active {
+    display: grid;
+  }
+
+  .rv-faq__item {
+    overflow: hidden;
+    border: 1px solid #e0e3e8;
+    background: #fffdf8;
+  }
+
+  .rv-faq__question {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border: 0;
+    background: transparent;
+    color: #121826;
+    cursor: pointer;
+    padding: 24px 22px;
+    text-align: left;
+    font-size: clamp(17px, 2vw, 25px);
+    font-weight: 850;
+    line-height: 1.24;
+  }
+
+  .rv-faq__chevron {
+    position: relative;
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+  }
+
+  .rv-faq__chevron::before,
+  .rv-faq__chevron::after {
+    position: absolute;
+    top: 11px;
+    width: 14px;
+    height: 4px;
+    background: #14191f;
+    content: "";
+    transition: transform 170ms ease;
+  }
+
+  .rv-faq__chevron::before {
+    left: 1px;
+    transform: rotate(45deg);
+  }
+
+  .rv-faq__chevron::after {
+    right: 1px;
+    transform: rotate(-45deg);
+  }
+
+  .rv-faq__item.open .rv-faq__chevron::before {
+    transform: rotate(-45deg);
+  }
+
+  .rv-faq__item.open .rv-faq__chevron::after {
+    transform: rotate(45deg);
+  }
+
+  .rv-faq__answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 180ms ease;
+  }
+
+  .rv-faq__answer > p {
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    padding: 0 22px;
+    color: #2e333b;
+    font-size: clamp(16px, 1.6vw, 21px);
+    line-height: 1.45;
+  }
+
+  .rv-faq__item.open .rv-faq__answer {
+    grid-template-rows: 1fr;
+  }
+
+  .rv-faq__item.open .rv-faq__answer > p {
+    padding-bottom: 26px;
+  }
+
+  @media (max-width: 720px) {
+    .rv-faq__shell {
+      width: min(100% - 20px, 1240px);
+      padding: 42px 0;
+    }
+
+    .rv-faq__tab {
+      padding: 11px 13px;
+      font-size: 13px;
+    }
+
+    .rv-faq__question {
+      padding: 18px 16px;
+    }
+
+    .rv-faq__answer > p {
+      padding-right: 16px;
+      padding-left: 16px;
+    }
+  }
+</style>

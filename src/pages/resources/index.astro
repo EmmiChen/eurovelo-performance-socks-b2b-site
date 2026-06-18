@@ -1,0 +1,30 @@
+---
+import Container from "@/components/common/Container.astro";
+import PageHero from "@/components/common/PageHero.astro";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import { resourceItems } from "@/data/site";
+import { siteTitle } from "@/utils/seo";
+---
+<BaseLayout title={siteTitle("Resources")} description="RFQ, proof-state, and packaging resources for premium B2B cycling sock buyers." canonical="/resources">
+  <PageHero
+    kicker="Resources"
+    title="Procurement resources for clearer RFQs."
+    body="Use these short guides to prepare product, proof, packaging, and artwork details before starting a quote request."
+    secondaryHref="/request-a-quote"
+    secondaryLabel="Start RFQ"
+  />
+  <section class="bg-paper py-16">
+    <Container>
+      <div class="grid gap-5 lg:grid-cols-3">
+        {resourceItems.map((item) => (
+          <article class="rounded-[8px] border border-line bg-white p-5">
+            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-signal">{item.type}</p>
+            <h2 class="mt-3 text-[24px] font-semibold text-ink">{item.title}</h2>
+            <p class="mt-3 text-[15px] leading-6 text-graphite">{item.summary}</p>
+            <a class="mt-5 inline-flex text-[14px] font-semibold text-signal" href={`/resources/${item.slug}`}>Read resource</a>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
