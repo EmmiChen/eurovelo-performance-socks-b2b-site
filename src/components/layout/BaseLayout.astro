@@ -7,8 +7,9 @@ const {
   title,
   description,
   canonical = "/",
-  noindex = false
-} = Astro.props as { title?: string; description?: string; canonical?: string; noindex?: boolean };
+  noindex = false,
+  headerVariant = "default"
+} = Astro.props as { title?: string; description?: string; canonical?: string; noindex?: boolean; headerVariant?: "default" | "hero-overlay" };
 const resolvedTitle = title ?? siteTitle();
 const resolvedDescription = description ?? "Premium B2B cycling performance socks for RFQ-led procurement buyers in Europe and the US.";
 ---
@@ -29,7 +30,7 @@ const resolvedDescription = description ?? "Premium B2B cycling performance sock
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
-    <SiteHeader />
+    <SiteHeader variant={headerVariant} />
     <main id="content">
       <slot />
     </main>
