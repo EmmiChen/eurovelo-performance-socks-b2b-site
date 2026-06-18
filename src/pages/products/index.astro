@@ -1,24 +1,16 @@
 ---
-import Container from "@/components/common/Container.astro";
-import PageHero from "@/components/common/PageHero.astro";
-import ProductCard from "@/components/products/ProductCard.astro";
 import BaseLayout from "@/components/layout/BaseLayout.astro";
-import { productCategories } from "@/data/content";
+import ProductCollectionSolutionGrid from "@/components/products/ProductCollectionSolutionGrid.astro";
+import ProductCyclingVideoBenefit from "@/components/products/ProductCyclingVideoBenefit.astro";
+import ProductHero from "@/components/products/ProductHero.astro";
+import ProductSockClubDetail from "@/components/products/ProductSockClubDetail.astro";
 import { siteTitle } from "@/utils/seo";
 ---
-<BaseLayout title={siteTitle("Products")} description="Premium B2B cycling sock product entry points for brands, distributors, teams, events, and OEM buyers." canonical="/products">
-  <PageHero
-    kicker="Products"
-    title="Cycling sock programs for B2B buyers."
-    body="Choose a product path, then share quantity, artwork, packaging, and sample needs through RFQ."
-    secondaryHref="/customization"
-    secondaryLabel="Customization options"
-  />
-  <section class="bg-paper py-16">
-    <Container>
-      <div class="grid gap-5 lg:grid-cols-3">
-        {productCategories.map((category) => <ProductCard category={category} />)}
-      </div>
-    </Container>
-  </section>
+<BaseLayout title={siteTitle("Products")} description="Premium B2B cycling sock product entry points for brands, distributors, teams, events, and OEM buyers." canonical="/products" headerVariant="hero-overlay">
+  <ProductHero />
+  <div id="product-detail">
+    <ProductSockClubDetail />
+  </div>
+  <ProductCollectionSolutionGrid />
+  <ProductCyclingVideoBenefit />
 </BaseLayout>

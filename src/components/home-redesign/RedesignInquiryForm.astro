@@ -1,0 +1,360 @@
+---
+const productOptions = [
+  "Custom cycling socks",
+  "Team / club socks",
+  "Wholesale collection",
+  "OEM / private label",
+  "Not sure yet"
+];
+
+const quantityOptions = ["100-299 pairs", "300-999 pairs", "1,000-4,999 pairs", "5,000+ pairs"];
+---
+
+<section class="rv-inquiry" id="inquiry">
+  <div class="rv-inquiry__shell">
+    <div class="rv-inquiry__intro">
+      <p class="rv-inquiry__eyebrow">Request a quote</p>
+      <h2>Start with the details buyers actually use.</h2>
+      <p>
+        Send the product direction, quantity range, artwork status, and delivery market. We will turn it into a clear
+        custom sock quote path.
+      </p>
+
+      <div class="rv-inquiry__notes" aria-label="Quote preparation notes">
+        <span>Artwork review</span>
+        <span>Sample direction</span>
+        <span>Packaging scope</span>
+      </div>
+    </div>
+
+    <form class="rv-inquiry__form" method="post" enctype="multipart/form-data">
+      <div class="rv-inquiry__grid">
+        <label>
+          <span>Name *</span>
+          <input name="name" autocomplete="name" required />
+        </label>
+
+        <label>
+          <span>Business email *</span>
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+
+        <label>
+          <span>Company *</span>
+          <input name="company" autocomplete="organization" required />
+        </label>
+
+        <label>
+          <span>Country / market</span>
+          <input name="market" autocomplete="country-name" placeholder="Germany, USA, UK..." />
+        </label>
+
+        <label>
+          <span>Product type</span>
+          <select name="productType">
+            <option value="">Select a direction</option>
+            {productOptions.map((item) => <option>{item}</option>)}
+          </select>
+        </label>
+
+        <label>
+          <span>Quantity range</span>
+          <select name="quantity">
+            <option value="">Select range</option>
+            {quantityOptions.map((item) => <option>{item}</option>)}
+          </select>
+        </label>
+
+        <label class="rv-inquiry__wide">
+          <span>Project notes *</span>
+          <textarea
+            name="projectNotes"
+            required
+            placeholder="Sock style, logo status, packaging needs, sample plan, delivery window..."
+          ></textarea>
+        </label>
+
+        <label class="rv-inquiry__upload rv-inquiry__wide">
+          <span>Artwork or tech pack</span>
+          <small>Optional. PDF, AI, SVG, PNG, or JPG works for the first review.</small>
+          <input type="file" name="artwork" accept=".pdf,.ai,.eps,.svg,.png,.jpg,.jpeg" />
+        </label>
+      </div>
+
+      <div class="rv-inquiry__footer">
+        <p>We reply with the next questions, not a generic price sheet.</p>
+        <button type="submit">Send inquiry</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .rv-inquiry {
+    overflow: hidden;
+    background: #ffffff;
+    color: #111827;
+    padding: 72px 0 86px;
+  }
+
+  .rv-inquiry__shell {
+    display: grid;
+    width: min(1440px, calc(100% - 32px));
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 54px;
+  }
+
+  .rv-inquiry__intro {
+    position: sticky;
+    top: 96px;
+    display: grid;
+    gap: 20px;
+    max-width: 520px;
+  }
+
+  .rv-inquiry__eyebrow {
+    margin: 0;
+    color: #0f8f51;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .rv-inquiry h2 {
+    margin: 0;
+    color: #101418;
+    font-size: clamp(34px, 4.4vw, 68px);
+    font-weight: 950;
+    letter-spacing: 0;
+    line-height: 0.98;
+  }
+
+  .rv-inquiry__intro > p:not(.rv-inquiry__eyebrow) {
+    margin: 0;
+    color: #3f4854;
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.65;
+  }
+
+  .rv-inquiry__notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .rv-inquiry__notes span {
+    border: 1px solid #dfe5e9;
+    border-radius: 999px;
+    background: #f8faf9;
+    color: #29323d;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 850;
+  }
+
+  .rv-inquiry__form {
+    border: 1px solid #dde5ea;
+    border-radius: 18px;
+    background: #ffffff;
+    padding: clamp(22px, 3vw, 36px);
+    box-shadow: 0 24px 70px rgba(16, 24, 40, 0.07);
+  }
+
+  .rv-inquiry__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .rv-inquiry label {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    color: #111827;
+    font-size: 13px;
+    font-weight: 850;
+  }
+
+  .rv-inquiry label > span {
+    display: block;
+  }
+
+  .rv-inquiry input,
+  .rv-inquiry select,
+  .rv-inquiry textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #dce3e8;
+    border-radius: 12px;
+    background: #fbfcfb;
+    color: #121826;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: 0;
+    outline: none;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      background 160ms ease;
+  }
+
+  .rv-inquiry input,
+  .rv-inquiry select {
+    height: 52px;
+    padding: 0 14px;
+  }
+
+  .rv-inquiry textarea {
+    min-height: 132px;
+    resize: vertical;
+    padding: 14px;
+    line-height: 1.55;
+  }
+
+  .rv-inquiry input:focus,
+  .rv-inquiry select:focus,
+  .rv-inquiry textarea:focus {
+    border-color: #18a058;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(24, 160, 88, 0.1);
+  }
+
+  .rv-inquiry textarea::placeholder,
+  .rv-inquiry input::placeholder {
+    color: #8a94a3;
+    font-weight: 600;
+  }
+
+  .rv-inquiry__wide {
+    grid-column: 1 / -1;
+  }
+
+  .rv-inquiry__upload {
+    border: 1px dashed #ccd7df;
+    border-radius: 14px;
+    background: #f8faf9;
+    padding: 16px;
+  }
+
+  .rv-inquiry__upload small {
+    color: #667280;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+  }
+
+  .rv-inquiry__upload input {
+    height: auto;
+    border: 0;
+    background: transparent;
+    padding: 2px 0 0;
+    color: #334155;
+    font-size: 13px;
+  }
+
+  .rv-inquiry__footer {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+    border-top: 1px solid #e6ebef;
+    padding-top: 22px;
+  }
+
+  .rv-inquiry__footer p {
+    max-width: 360px;
+    margin: 0;
+    color: #65717f;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.55;
+  }
+
+  .rv-inquiry button {
+    min-height: 52px;
+    border: 0;
+    border-radius: 12px;
+    background: #101418;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 0 24px;
+    font-size: 13px;
+    font-weight: 950;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition:
+      background 160ms ease,
+      transform 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .rv-inquiry button:hover {
+    background: #18a058;
+    box-shadow: 0 14px 28px rgba(24, 160, 88, 0.22);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 920px) {
+    .rv-inquiry {
+      padding: 52px 0 64px;
+    }
+
+    .rv-inquiry__shell {
+      grid-template-columns: 1fr;
+      padding-top: 40px;
+    }
+
+    .rv-inquiry__intro {
+      position: static;
+      max-width: 720px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .rv-inquiry {
+      padding: 42px 0 52px;
+    }
+
+    .rv-inquiry__shell {
+      width: min(100% - 20px, 1440px);
+      gap: 24px;
+      padding-top: 32px;
+    }
+
+    .rv-inquiry h2 {
+      font-size: clamp(32px, 10.5vw, 42px);
+    }
+
+    .rv-inquiry__grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .rv-inquiry__form {
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .rv-inquiry input,
+    .rv-inquiry select {
+      height: 50px;
+    }
+
+    .rv-inquiry__footer {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .rv-inquiry button {
+      width: 100%;
+    }
+  }
+</style>

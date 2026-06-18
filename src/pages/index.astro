@@ -3,18 +3,18 @@ import BaseLayout from "@/components/layout/BaseLayout.astro";
 import RedesignHero from "@/components/home-redesign/RedesignHero.astro";
 import RedesignProductSplit from "@/components/home-redesign/RedesignProductSplit.astro";
 import RedesignProcess from "@/components/home-redesign/RedesignProcess.astro";
+import RedesignReviews from "@/components/home-redesign/RedesignReviews.astro";
 import RedesignFaq from "@/components/home-redesign/RedesignFaq.astro";
-import RFQSection from "@/components/home/RFQSection.astro";
+import RedesignInquiryForm from "@/components/home-redesign/RedesignInquiryForm.astro";
 import WhyPartnerSection from "@/components/home/WhyPartnerSection.astro";
-import StandardsSection from "@/components/home/StandardsSection.astro";
 import { siteTitle } from "@/utils/seo";
 ---
 <BaseLayout title={siteTitle()} canonical="/" headerVariant="hero-overlay">
   <RedesignHero />
   <RedesignProductSplit />
   <WhyPartnerSection />
+  <RedesignReviews />
   <RedesignProcess />
-  <StandardsSection />
-  <RFQSection />
   <RedesignFaq />
+  <RedesignInquiryForm />
 </BaseLayout>

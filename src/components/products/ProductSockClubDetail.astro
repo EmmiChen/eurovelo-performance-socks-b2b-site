@@ -1,0 +1,467 @@
+---
+const gallery = [
+  {
+    src: "https://sockeloen.com/cdn/shop/files/Sockeloen-Fastest-sock-on-the-planet-468-all-white-aero-socks_1_OUTSIDE_3D_871c2509-0a34-42d9-9576-babc09d1b212.png?v=1744214757&width=1445",
+    alt: "All-white custom aero cycling sock side view"
+  },
+  {
+    src: "https://sockeloen.com/cdn/shop/files/Fastestsockontheplanet468allwhiteaerosocks_7_FRONT_3D_ee8c1745-0d87-4979-bb37-315a32bf256c.png?v=1744214757&width=1445",
+    alt: "All-white custom aero cycling sock front view"
+  },
+  {
+    src: "https://sockeloen.com/cdn/shop/files/Sockeloen-Fastest-sock-on-the-planet-468-all-white-aero-socks_5_ANGLE_3D_7a3aaf7d-2bf6-4b76-9b97-12e960b1bb80.png?v=1744214757&width=1445",
+    alt: "All-white custom aero cycling sock angled view"
+  },
+  {
+    src: "https://sockeloen.com/cdn/shop/files/Sockeloen-Fastest-sock-on-the-planet-468-all-white-aero-socks_3_BACKSIDE_3D_2d7d5338-a892-46aa-b8b7-e69b218904f5.png?v=1744214757&width=1445",
+    alt: "All-white custom aero cycling sock back view"
+  }
+];
+
+const features = [
+  "OEM and team orders",
+  "Aero rib cuff option",
+  "Logo-ready white base",
+  "Knitted or printed artwork",
+  "Custom packaging available"
+];
+
+const detailFeatures = [
+  {
+    label: "Aero cuff",
+    subtext: "ribbed race profile",
+    image: "https://sockeloen.com/cdn/shop/files/Sideview_AERO_White_Frontlogo.png?v=1776239460&width=700"
+  },
+  {
+    label: "Clean logo zone",
+    subtext: "built for brand marks",
+    image: "https://sockeloen.com/cdn/shop/files/Fastestsockontheplanet468allwhiteaerosocks_7_FRONT_3D_ee8c1745-0d87-4979-bb37-315a32bf256c.png?v=1744214757&width=700"
+  },
+  {
+    label: "White sample base",
+    subtext: "easy to approve",
+    image: "https://sockeloen.com/cdn/shop/files/Sockeloen-Fastest-sock-on-the-planet-468-all-white-aero-socks_5_ANGLE_3D_7a3aaf7d-2bf6-4b76-9b97-12e960b1bb80.png?v=1744214757&width=700"
+  }
+];
+---
+
+<section class="sockclub-detail" aria-label="Custom aero cycling socks product detail" data-product-gallery>
+  <div class="media-column">
+    <div class="thumbs" aria-label="Product media thumbnails">
+      {gallery.map((item, index) => (
+        <button
+          class={index === 0 ? "thumb active" : "thumb"}
+          type="button"
+          aria-label={`View product media ${index + 1}`}
+          aria-pressed={index === 0 ? "true" : "false"}
+          data-gallery-thumb
+          data-src={item.src}
+          data-alt={item.alt}
+        >
+          <img src={item.src} alt={item.alt} loading="lazy" />
+        </button>
+      ))}
+    </div>
+    <div class="main-media">
+      <img src={gallery[0].src} alt={gallery[0].alt} loading="lazy" data-gallery-main />
+    </div>
+  </div>
+
+  <div class="info-column">
+    <p class="item-number">Item #: AERO-468</p>
+    <h2>Custom Aero Cycling Socks</h2>
+    <div class="rating" aria-label="4.9 rating from 1,926 custom sock reviews">
+      <span aria-hidden="true">★★★★★</span>
+      <strong>4.9 (1,926 reviews)</strong>
+    </div>
+
+    <div class="price-card">
+      <h3>Built for custom team runs</h3>
+      <p>See pricing details</p>
+      <div class="feature-list">
+        {features.map((feature) => (
+          <span>{feature}</span>
+        ))}
+      </div>
+    </div>
+
+    <a class="cta" href="/request-a-quote?source=product-detail">Request Custom Samples</a>
+
+    <div class="round-features">
+      {detailFeatures.map((feature) => (
+        <article>
+          <img src={feature.image} alt={`${feature.label} detail`} loading="lazy" />
+          <h3>{feature.label}</h3>
+          <p>{feature.subtext}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="header-card">
+      <img src="https://sockeloen.com/cdn/shop/files/Sockeloen-Fastest-sock-on-the-planet-468-all-white-aero-socks_1_OUTSIDE_3D_871c2509-0a34-42d9-9576-babc09d1b212.png?v=1744214757&width=700" alt="White aero cycling sock custom sample" loading="lazy" />
+      <div>
+        <h3>White-base sample first</h3>
+        <p>Start from a clean white aero sock, place the team or brand mark, then approve the artwork before moving into bulk production.</p>
+      </div>
+    </div>
+
+    <div class="details">
+      <h3>Product details</h3>
+      <p>
+        A premium aero cycling sock direction for B2B buyers who need clean samples, sharp cuff branding, and production-ready custom runs
+        for clubs, events, distributors, and private-label cycling brands.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const productGalleries = document.querySelectorAll<HTMLElement>("[data-product-gallery]");
+
+  productGalleries.forEach((gallery) => {
+    const mainImage = gallery.querySelector<HTMLImageElement>("[data-gallery-main]");
+    const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]"));
+
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener("click", () => {
+        const nextSrc = thumb.dataset.src;
+        const nextAlt = thumb.dataset.alt || "";
+
+        if (!mainImage || !nextSrc) return;
+
+        mainImage.src = nextSrc;
+        mainImage.alt = nextAlt;
+
+        thumbs.forEach((item) => {
+          item.classList.toggle("active", item === thumb);
+          item.setAttribute("aria-pressed", item === thumb ? "true" : "false");
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .sockclub-detail {
+    --ink: #151b2d;
+    --muted: #6f7787;
+    --line: #e4e7ec;
+    --red: #d6272b;
+    --star: #ffb400;
+    display: grid;
+    grid-template-columns: minmax(360px, 1.03fr) minmax(360px, 0.97fr);
+    gap: clamp(34px, 4vw, 64px);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    color: var(--ink);
+    padding: clamp(36px, 5vw, 76px) clamp(22px, 5vw, 78px);
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    contain: inline-size layout paint style;
+  }
+
+  .media-column {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 26px;
+    min-width: 0;
+    align-self: start;
+  }
+
+  .thumbs {
+    display: grid;
+    align-content: start;
+    gap: 22px;
+  }
+
+  .thumb {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 0;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+    cursor: pointer;
+  }
+
+  .thumb.active {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  .thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.45);
+    color: white;
+    font-size: 28px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  }
+
+  .main-media {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 24px 58px rgba(15, 23, 42, 0.12);
+  }
+
+  .main-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  .info-column {
+    min-width: 0;
+  }
+
+  .item-number {
+    margin: 0 0 20px;
+    color: #707070;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .info-column h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(40px, 4.4vw, 68px);
+    font-weight: 850;
+    letter-spacing: 0;
+    line-height: 1.02;
+  }
+
+  .rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+    color: #3f4450;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .rating span {
+    color: var(--star);
+    font-size: 24px;
+    letter-spacing: 0.08em;
+  }
+
+  .price-card {
+    margin-top: 34px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 30px 34px;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+  }
+
+  .price-card h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+
+  .price-card p {
+    margin: 14px 0 28px;
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .feature-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 42px;
+    border-top: 1px solid var(--line);
+    padding-top: 26px;
+  }
+
+  .feature-list span {
+    color: #5d6675;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .feature-list span::before {
+    content: "■";
+    margin-right: 14px;
+    color: #7b8494;
+    font-size: 12px;
+    vertical-align: 1px;
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 68px;
+    margin-top: 32px;
+    border-radius: 9px;
+    background: var(--red);
+    color: white;
+    font-size: 20px;
+    font-weight: 850;
+    letter-spacing: 0;
+    text-decoration: none;
+    transition:
+      filter 160ms ease,
+      transform 160ms ease;
+  }
+
+  .cta:hover,
+  .cta:focus-visible {
+    filter: brightness(1.03);
+    transform: translateY(-2px);
+  }
+
+  .round-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 46px;
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+    text-align: center;
+  }
+
+  .round-features img {
+    width: min(142px, 100%);
+    aspect-ratio: 1;
+    border-radius: 999px;
+    object-fit: cover;
+  }
+
+  .round-features h3,
+  .header-card h3,
+  .details h3 {
+    margin: 16px 0 0;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .round-features p {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .header-card {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 34px;
+    align-items: center;
+    margin-top: 46px;
+    border-top: 1px solid var(--line);
+    padding-top: 38px;
+  }
+
+  .header-card img {
+    width: 100%;
+    max-height: 270px;
+    object-fit: contain;
+  }
+
+  .header-card h3,
+  .details h3 {
+    margin-top: 0;
+  }
+
+  .header-card p,
+  .details p {
+    margin: 20px 0 0;
+    color: #353b49;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+
+  .details {
+    margin-top: 38px;
+    border-top: 1px solid var(--line);
+    padding-top: 34px;
+  }
+
+  @media (max-width: 980px) {
+    .sockclub-detail {
+      grid-template-columns: 1fr;
+    }
+
+    .info-column h2 {
+      font-size: clamp(36px, 9vw, 54px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sockclub-detail {
+      padding: 28px 16px 44px;
+    }
+
+    .media-column {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .thumbs {
+      display: flex;
+      overflow-x: auto;
+      padding: 4px;
+    }
+
+    .feature-list,
+    .round-features,
+    .header-card {
+      grid-template-columns: 1fr;
+    }
+
+    .price-card {
+      padding: 24px;
+    }
+
+    .header-card {
+      gap: 22px;
+    }
+
+    .header-card img {
+      max-height: 220px;
+    }
+  }
+</style>

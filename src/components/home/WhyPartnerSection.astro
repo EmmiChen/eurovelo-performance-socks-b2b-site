@@ -1,29 +1,762 @@
 ---
-import Container from "@/components/common/Container.astro";
+const customImages = [
+  {
+    src: "https://delcampogolf.com/cdn/shop/files/del_campo_-_TPC_Louisiana.jpg?v=1719174079&width=700",
+    alt: "Custom sock project on a course bench"
+  },
+  {
+    src: "https://delcampogolf.com/cdn/shop/files/del_campo_x_Barstool_2-hero-mobile.jpg?v=1767053061&width=700",
+    alt: "Custom logo sock close-up"
+  },
+  {
+    src: "https://delcampogolf.com/cdn/shop/files/3_8ae87157-4c6c-4344-a433-7412ed01ad16.webp?v=1775485321&width=700",
+    alt: "Custom sock packaging display"
+  },
+  {
+    src: "https://delcampogolf.com/cdn/shop/files/del_campo_-_Rancho_Sante_Fe.webp?v=1775485321&width=700",
+    alt: "Custom sock project outdoors"
+  },
+  {
+    src: "https://delcampogolf.com/cdn/shop/files/12_d75ece95-0bf8-4739-8899-9d841f714e45.jpg?v=1775485321&width=700",
+    alt: "Custom socks for group events"
+  },
+  {
+    src: "https://delcampogolf.com/cdn/shop/files/14_d0202ee2-1d21-47ab-94f1-a6d33a28cab5.webp?v=1775485321&width=700",
+    alt: "Custom sock color project"
+  },
+  {
+    src: "https://delcampogolf.com/cdn/shop/files/del_campo_-_Windsong_Farm_Pup.webp?v=1775485321&width=700",
+    alt: "Custom socks displayed near a cart"
+  },
+  {
+    src: "https://delcampogolf.com/cdn/shop/files/22_2300518a-4c8d-433e-904b-a7ad7fb6a7bf.jpg?v=1775485321&width=700",
+    alt: "Custom socks for a branded program"
+  }
+];
 
-const reasons = [
-  ["Clear RFQ", "The form collects product, quantity, artwork, packaging, and timing in one path."],
-  ["Brand-ready options", "Logo placement, color direction, cuff height, size spread, and private-label packing can be scoped early."],
-  ["Sample first", "Sampling and approval keep feel, color, and presentation aligned before production planning."],
-  ["Quality path", "Material sheets, process notes, and document requests stay visible instead of being buried in email."]
+const topRow = customImages.slice(0, 4);
+const bottomRow = customImages.slice(4);
+
+const products = [
+  {
+    title: "Road team logo pair",
+    brief: "Logo / color run",
+    tag: "Team",
+    image1: "https://delcampogolf.com/cdn/shop/files/FSU_13f4bc0c-8e44-4f4e-936f-46519d1be625.jpg?v=1764236285&width=700",
+    image2: "https://delcampogolf.com/cdn/shop/files/FSU_4.jpg?v=1764236225&width=700"
+  },
+  {
+    title: "Retail cuff sample",
+    brief: "Brand shelf route",
+    tag: "Retail",
+    image1: "https://delcampogolf.com/cdn/shop/files/1_befa7485-df5f-4562-9219-c2e505e5365a.jpg?v=1747320307&width=700",
+    image2: "https://delcampogolf.com/cdn/shop/files/2_9c297a5f-73f3-48cf-9efa-6e4749385428.jpg?v=1747320307&width=700"
+  },
+  {
+    title: "Forest stripe option",
+    brief: "Stripe layout",
+    tag: "Stripe",
+    image1: "https://delcampogolf.com/cdn/shop/files/FallSmiley_15_1c59175d-53f0-4986-8d4b-e90e1c4eaa19.jpg?v=1758014041&width=700",
+    image2: "https://delcampogolf.com/cdn/shop/files/FallSmiley_16_825d9f66-428a-479b-a173-8a28e5280c27.jpg?v=1758014041&width=700"
+  },
+  {
+    title: "Sponsor mark sample",
+    brief: "Club program",
+    tag: "Club",
+    image1: "https://delcampogolf.com/cdn/shop/files/65_a10efee2-b900-4a84-ab97-4e71fb678afd.jpg?v=1764236286&width=700",
+    image2: "https://delcampogolf.com/cdn/shop/files/67_4a2a0f4c-746e-4351-b6ea-1b0d2975ac16.jpg?v=1764236286&width=700"
+  },
+  {
+    title: "Blue checkered cuff",
+    brief: "Pattern route",
+    tag: "Pattern",
+    image1: "https://delcampogolf.com/cdn/shop/files/Checkered_5_337d753f-792c-4488-9dc1-7f5cb8867d56.jpg?v=1771890549&width=700",
+    image2: "https://delcampogolf.com/cdn/shop/files/Checkered_10.jpg?v=1771890549&width=700"
+  },
+  {
+    title: "Burgundy stripe run",
+    brief: "Color series",
+    tag: "Series",
+    image1: "https://delcampogolf.com/cdn/shop/files/Fall_Smiley_8.jpg?v=1758014041&width=700",
+    image2: "https://delcampogolf.com/cdn/shop/files/Fall_Smiley_9.jpg?v=1758014041&width=700"
+  },
+  {
+    title: "Small icon detail",
+    brief: "Graphic knit",
+    tag: "Detail",
+    image1: "https://delcampogolf.com/cdn/shop/files/Heart.jpg?v=1768213767&width=700",
+    image2: "https://delcampogolf.com/cdn/shop/files/Heart_2.jpg?v=1768213766&width=700"
+  },
+  {
+    title: "Event edition pair",
+    brief: "Limited drop",
+    tag: "Event",
+    image1: "https://delcampogolf.com/cdn/shop/files/29_951c9dba-1131-4449-ab13-c9a76c55d26c.jpg?v=1764650585&width=700",
+    image2: "https://delcampogolf.com/cdn/shop/files/32_7afe0b3f-40a5-4d8e-bb68-9d2c583b7a03.jpg?v=1764650526&width=700"
+  },
+  {
+    title: "Youth merch sample",
+    brief: "Gift program",
+    tag: "Merch",
+    image1: "https://delcampogolf.com/cdn/shop/files/PLAYGROUND_PACK_24.jpg?v=1751982224&width=700",
+    image2: "https://delcampogolf.com/cdn/shop/files/PLAYGROUND_PACK_25.jpg?v=1751982223&width=700"
+  }
 ];
 ---
-<section class="bg-white py-16 lg:py-24">
-  <Container>
-    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-      <div>
-        <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-signal">Why partner with us</p>
-        <h2 class="mt-3 max-w-[560px] text-[34px] font-semibold leading-tight text-ink sm:text-[52px]">A calmer path from idea to repeat supply.</h2>
-      </div>
-      <div class="grid gap-px border border-line bg-line sm:grid-cols-2">
-        {reasons.map(([title, body], index) => (
-          <article class="bg-paper p-6 sm:p-7">
-            <p class="text-[13px] font-semibold text-signal">{String(index + 1).padStart(2, "0")}</p>
-            <h3 class="mt-5 text-[21px] font-semibold text-ink">{title}</h3>
-            <p class="mt-3 text-[14px] leading-6 text-graphite">{body}</p>
-          </article>
-        ))}
-      </div>
+
+<section class="custom-logo-tape" aria-label="VeloFit custom sock product showcase">
+  <div class="copy-panel">
+    <p class="eyebrow">Custom product range</p>
+    <h2>Custom socks + your logo</h2>
+    <p class="subhead">Logo knit - color sampling - packaging options</p>
+    <p class="body">
+      Use this area to show what buyers can actually order: team socks, retail drops, event gifts,
+      private-label runs, and repeatable color stories.
+    </p>
+    <a class="cta" href="/request-a-quote">Start a product brief</a>
+  </div>
+
+  <div class="tape-gallery" aria-label="Smooth custom sock image carousel">
+    <div class="tape-row tape-row-top">
+      {[...topRow, ...topRow].map((image) => (
+        <figure class="tape-card">
+          <img src={image.src} alt={image.alt} loading="lazy" />
+        </figure>
+      ))}
     </div>
-  </Container>
+    <div class="tape-row tape-row-bottom">
+      {[...bottomRow, ...bottomRow].map((image) => (
+        <figure class="tape-card">
+          <img src={image.src} alt={image.alt} loading="lazy" />
+        </figure>
+      ))}
+    </div>
+  </div>
 </section>
+
+<section class="delcampo-products" data-delcampo-carousel aria-label="VeloFit product card carousel">
+  <div class="section-head">
+    <div>
+      <p>Two-image product cards</p>
+      <h2>Browse sock product routes</h2>
+    </div>
+    <div class="controls" aria-label="Carousel controls">
+      <button type="button" data-carousel-prev aria-label="Scroll products left">←</button>
+      <button type="button" data-carousel-next aria-label="Scroll products right">→</button>
+    </div>
+  </div>
+
+  <div class="track" data-carousel-track>
+    {products.map((product) => (
+      <article class="product-card">
+        <button
+          class="media"
+          type="button"
+          data-flip-card
+          data-image-one={product.image1}
+          data-image-two={product.image2}
+          aria-label={`Switch ${product.title} product image`}
+        >
+          <img src={product.image1} alt={`${product.title} product image 1`} loading="lazy" />
+          <span class="image-count" data-image-label>Image 1 / 2</span>
+          <span class="swap-note">Click to switch</span>
+        </button>
+        <div class="product-meta">
+          <div>
+            <h3>{product.title}</h3>
+            <p>{product.brief}</p>
+          </div>
+          <span>{product.tag}</span>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  const setupDelCampoCarousels = () => {
+    document.querySelectorAll("[data-delcampo-carousel]").forEach((carousel) => {
+      const carouselEl = carousel as HTMLElement;
+      if (carouselEl.dataset.carouselReady === "true") return;
+      carouselEl.dataset.carouselReady = "true";
+      const track = carousel.querySelector<HTMLElement>("[data-carousel-track]");
+      const prev = carousel.querySelector("[data-carousel-prev]");
+      const next = carousel.querySelector("[data-carousel-next]");
+      let autoTimer: number | undefined;
+      let firstAutoTimer: number | undefined;
+
+      carousel.querySelectorAll("[data-flip-card]").forEach((button) => {
+        const buttonEl = button as HTMLButtonElement;
+        if (buttonEl.dataset.ready === "true") return;
+        buttonEl.dataset.ready = "true";
+        buttonEl.addEventListener("click", () => {
+          const img = buttonEl.querySelector<HTMLImageElement>("img");
+          const label = buttonEl.querySelector<HTMLElement>("[data-image-label]");
+          if (!img || !label) return;
+          const isSecond = buttonEl.dataset.activeImage === "2";
+          buttonEl.dataset.activeImage = isSecond ? "1" : "2";
+          img.src = isSecond ? buttonEl.dataset.imageOne || "" : buttonEl.dataset.imageTwo || "";
+          img.alt = img.alt.replace(isSecond ? "product image 2" : "product image 1", isSecond ? "product image 1" : "product image 2");
+          label.textContent = isSecond ? "Image 1 / 2" : "Image 2 / 2";
+        });
+      });
+
+      const scrollByCard = (direction: number) => {
+        if (!track) return;
+        const card = track.querySelector(".product-card");
+        const amount = card ? card.getBoundingClientRect().width + 24 : 360;
+        track.scrollBy({ left: direction * amount, behavior: "smooth" });
+      };
+
+      const autoScroll = () => {
+        if (!track || track.matches(":hover") || carouselEl.matches(":focus-within")) return;
+        const nearEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+        if (nearEnd) {
+          track.scrollTo({ left: 0, behavior: "smooth" });
+          return;
+        }
+        scrollByCard(1);
+      };
+
+      const startAuto = () => {
+        if (autoTimer || !track || track.scrollWidth <= track.clientWidth + 8) return;
+        if (!firstAutoTimer && track.scrollLeft < 4) {
+          firstAutoTimer = window.setTimeout(autoScroll, 450);
+        }
+        autoTimer = window.setInterval(autoScroll, 2100);
+      };
+
+      const stopAuto = () => {
+        if (firstAutoTimer) {
+          window.clearTimeout(firstAutoTimer);
+          firstAutoTimer = undefined;
+        }
+        if (!autoTimer) return;
+        window.clearInterval(autoTimer);
+        autoTimer = undefined;
+      };
+
+      prev?.addEventListener("click", () => scrollByCard(-1));
+      next?.addEventListener("click", () => scrollByCard(1));
+      carouselEl.addEventListener("mouseenter", stopAuto);
+      carouselEl.addEventListener("mouseleave", startAuto);
+      carouselEl.addEventListener("focusin", stopAuto);
+      carouselEl.addEventListener("focusout", startAuto);
+      startAuto();
+    });
+  };
+
+  setupDelCampoCarousels();
+  document.addEventListener("astro:page-load", setupDelCampoCarousels);
+</script>
+
+<style>
+  .custom-logo-tape {
+    --bg: #ffffff;
+    --ink: #101417;
+    --muted: #5d6560;
+    --paper: #f3f5f3;
+    --line: #dfe5df;
+    --green: #18a058;
+    display: grid;
+    grid-template-columns: minmax(280px, 0.56fr) minmax(0, 1fr);
+    gap: clamp(30px, 5vw, 78px);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    padding: clamp(48px, 7vw, 92px) 0 clamp(48px, 7vw, 86px) clamp(28px, 5vw, 82px);
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    contain: inline-size layout paint style;
+  }
+
+  .copy-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    max-width: 560px;
+  }
+
+  .eyebrow {
+    margin: 0 0 26px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 950;
+    letter-spacing: 0.24em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .copy-panel h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(44px, 5.2vw, 72px);
+    font-style: italic;
+    font-weight: 950;
+    letter-spacing: 0;
+    line-height: 0.96;
+    text-transform: uppercase;
+  }
+
+  .subhead {
+    margin: 28px 0 0;
+    color: #76807a;
+    font-size: clamp(14px, 1.4vw, 18px);
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    line-height: 1.45;
+    text-transform: uppercase;
+  }
+
+  .body {
+    margin: 34px 0 0;
+    max-width: 560px;
+    color: var(--muted);
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 750;
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-width: 238px;
+    min-height: 62px;
+    margin-top: 52px;
+    border-radius: 999px;
+    background: var(--green);
+    color: #ffffff;
+    padding: 0 34px;
+    font-size: 16px;
+    font-weight: 950;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition:
+      transform 160ms ease,
+      filter 160ms ease;
+  }
+
+  .cta:hover,
+  .cta:focus-visible {
+    filter: brightness(1.04);
+    transform: translateY(-3px);
+  }
+
+  .tape-gallery {
+    display: grid;
+    align-content: center;
+    gap: 24px;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 0 0 4px;
+    mask-image: linear-gradient(90deg, transparent 0, black 5%, black 94%, transparent 100%);
+  }
+
+  .tape-row {
+    display: flex;
+    width: max-content;
+    min-width: 0;
+    gap: 24px;
+    will-change: transform;
+  }
+
+  .tape-row-top {
+    animation: tape-slide-left 28s linear infinite;
+  }
+
+  .tape-row-bottom {
+    animation: tape-slide-right 31s linear infinite;
+  }
+
+  .tape-gallery:hover .tape-row {
+    animation-play-state: paused;
+  }
+
+  .tape-card {
+    flex: 0 0 clamp(210px, 21vw, 318px);
+    width: clamp(210px, 21vw, 318px);
+    height: clamp(246px, 23vw, 370px);
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+  }
+
+  .tape-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.001);
+  }
+
+  @keyframes tape-slide-left {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(calc(-50% - 12px), 0, 0);
+    }
+  }
+
+  @keyframes tape-slide-right {
+    from {
+      transform: translate3d(calc(-50% - 12px), 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .delcampo-products {
+    --ink: #101417;
+    --muted: #6d746f;
+    --paper: #ffffff;
+    --tile: #f3f5f3;
+    --line: #dfe5df;
+    --green: #18a058;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    contain: inline-size layout paint style;
+    container-type: inline-size;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    padding: 54px 0 58px;
+    color: var(--ink);
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 18px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1500px;
+    min-width: 0;
+    margin: 0 auto 24px;
+    padding: 0 26px;
+  }
+
+  .section-head > div:first-child {
+    min-width: 0;
+  }
+
+  .section-head p {
+    margin: 0 0 7px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .section-head h2 {
+    max-width: 100%;
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(28px, 4vw, 54px);
+    font-style: italic;
+    font-weight: 950;
+    letter-spacing: 0;
+    line-height: 0.96;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .controls {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+
+  .controls button {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--tile);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 900;
+    transition:
+      transform 150ms ease,
+      background 150ms ease;
+  }
+
+  .controls button:hover {
+    background: #dff6e7;
+    transform: translateY(-2px);
+  }
+
+  .track {
+    display: flex;
+    gap: 24px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    contain: inline-size layout paint;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-padding: 26px;
+    scroll-snap-type: x proximity;
+    padding: 0 26px 10px;
+    scrollbar-width: none;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-card {
+    flex: 0 0 clamp(220px, 24cqw, 318px);
+    width: clamp(220px, 24cqw, 318px);
+    min-width: 0;
+    max-width: 100%;
+    scroll-snap-align: start;
+  }
+
+  .media {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--tile);
+    padding: 0;
+    cursor: pointer;
+    box-shadow: none;
+  }
+
+  .media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition:
+      transform 180ms ease,
+      filter 180ms ease,
+      opacity 140ms ease;
+  }
+
+  .media:hover img {
+    transform: scale(1.015);
+    filter: brightness(0.96);
+  }
+
+  .image-count,
+  .swap-note {
+    position: absolute;
+    z-index: 2;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .image-count {
+    bottom: 12px;
+    left: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 8px 10px;
+    color: var(--ink);
+  }
+
+  .swap-note {
+    right: 12px;
+    top: 12px;
+    background: rgba(16, 20, 23, 0.74);
+    padding: 9px 11px;
+    color: white;
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 150ms ease,
+      transform 150ms ease;
+  }
+
+  .media:hover .swap-note,
+  .media:focus-visible .swap-note {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .product-meta {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+  }
+
+  .product-meta h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 850;
+    letter-spacing: 0;
+    line-height: 1.22;
+  }
+
+  .product-meta p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .product-meta span {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--tile);
+    padding: 7px 9px;
+    color: #59615c;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 880px) {
+    .custom-logo-tape {
+      grid-template-columns: 1fr;
+      gap: 38px;
+      padding: 44px 0 48px 22px;
+    }
+
+    .copy-panel {
+      max-width: 620px;
+      padding-right: 22px;
+    }
+
+    .copy-panel h2 {
+      font-size: clamp(38px, 12vw, 58px);
+    }
+
+    .subhead {
+      margin-top: 22px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+    }
+
+    .body {
+      margin-top: 24px;
+      font-size: 16px;
+    }
+
+    .cta {
+      min-width: 188px;
+      min-height: 54px;
+      margin-top: 34px;
+      font-size: 14px;
+    }
+
+    .tape-gallery {
+      gap: 16px;
+    }
+
+    .tape-row {
+      gap: 16px;
+    }
+
+    .tape-card {
+      flex-basis: 220px;
+      width: 220px;
+      height: 258px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .delcampo-products {
+      padding: 36px 0 42px;
+    }
+
+    .section-head {
+      align-items: start;
+      padding-inline: 16px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 9vw, 40px);
+    }
+
+    .controls button {
+      width: 34px;
+      height: 34px;
+    }
+
+    .track {
+      gap: 14px;
+      padding-inline: 16px;
+      scroll-padding: 16px;
+    }
+
+    .product-card {
+      flex-basis: min(74cqw, 292px);
+      width: min(74cqw, 292px);
+    }
+
+    .product-meta {
+      display: grid;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tape-row {
+      animation: none;
+      transform: none;
+    }
+
+    .cta,
+    .controls button,
+    .media img {
+      transition: none;
+    }
+
+    .cta:hover,
+    .cta:focus-visible,
+    .controls button:hover {
+      transform: none;
+    }
+  }
+</style>

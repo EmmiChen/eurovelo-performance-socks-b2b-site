@@ -1,71 +1,156 @@
 ---
 const categories = [
   {
-    name: "RFQ",
+    name: "General",
     items: [
       {
-        question: "Can we request a quote before artwork is ready?",
-        answer: "Yes. Share rough direction, brand colors, intended sock type, quantity range, and target market. Artwork can be refined during review."
+        question: "What should a Western B2B buyer prepare before asking for a sock quote?",
+        answer:
+          "Prepare the sock type, target market, estimated quantity, size mix, artwork status, packaging direction, delivery country, and any retailer or compliance requirements your team already knows."
       },
       {
-        question: "What details make a quote faster?",
-        answer: "Product type, approximate quantity, size spread, packaging needs, sample expectations, destination country, and any proof documents your team requires."
+        question: "Can we start before artwork is final?",
+        answer:
+          "Yes. A rough logo, color reference, product inspiration, or buyer brief is enough to start the discussion. Final artwork can be checked during the sampling and proof stage."
+      },
+      {
+        question: "Do you support cycling brands, teams, distributors, and private labels?",
+        answer:
+          "Yes. The workflow is built for brand collections, club and team socks, wholesale assortments, event merchandise, and OEM or private-label programs."
+      },
+      {
+        question: "What makes a B2B sock project easier to price?",
+        answer:
+          "Clear quantity brackets, confirmed sizes, simple artwork files, packaging expectations, and a realistic delivery window all help the quote move faster."
       }
     ]
   },
   {
-    name: "Products",
+    name: "Design & Artwork",
     items: [
       {
-        question: "Which cycling sock programs fit this site?",
-        answer: "Road cycling socks, team socks, club programs, event merchandise, wholesale assortments, and OEM or private-label packaging programs."
+        question: "What artwork files are best for custom socks?",
+        answer:
+          "Vector files such as AI, EPS, SVG, or PDF are best. High-resolution PNG or JPG files can also help when the team needs a quick visual reference."
       },
       {
-        question: "Are materials and construction fixed?",
-        answer: "Material and construction options are reviewed by project so public pages do not overstate unverified performance claims."
+        question: "Can complex logos be knitted clearly?",
+        answer:
+          "Some detail may need to be simplified because knitted socks are built from stitches, not printed pixels. Bold marks, clean shapes, and strong contrast usually work best."
+      },
+      {
+        question: "Can we match brand colors for European or US retail programs?",
+        answer:
+          "Brand colors can be reviewed against available yarn and production options. Pantone references are useful, but final color approval should happen through sample or proof review."
+      },
+      {
+        question: "Where should a logo be placed on cycling socks?",
+        answer:
+          "Common placements include the cuff, side leg, back calf, ankle, and foot area. The best choice depends on cuff height, logo shape, and how the sock will be shown in packaging."
       }
     ]
   },
   {
-    name: "Proof",
+    name: "Product & Materials",
     items: [
       {
-        question: "Can we request material sheets or compliance documents?",
-        answer: "Yes. List the documents you need in the RFQ. Availability is confirmed during follow-up based on the product, market, and order scope."
+        question: "Which sock styles are suitable for B2B cycling buyers?",
+        answer:
+          "Common routes include road cycling crew socks, team socks, lightweight summer socks, event socks, private-label retail packs, and promotional merchandise socks."
       },
       {
-        question: "Why are some proof claims not shown publicly?",
-        answer: "The site avoids using factory, certificate, customer, or capacity claims until they are verified and approved for public use."
+        question: "Are designs knitted into the sock or printed on top?",
+        answer:
+          "Most custom cycling socks use knitted color and logo construction. Some graphic effects may require a different production route, which should be reviewed before sampling."
+      },
+      {
+        question: "Can material and construction be adjusted by project?",
+        answer:
+          "Yes. Cuff height, stretch feel, knit zones, cushioning, mesh areas, and yarn direction can be discussed by project instead of forcing every buyer into one fixed spec."
+      },
+      {
+        question: "Do you provide product proof documents?",
+        answer:
+          "Material sheets, construction notes, sample approval records, or requested compliance documents should be listed in the RFQ so availability can be confirmed for the project."
       }
     ]
   },
   {
-    name: "Production",
+    name: "Size & Packaging",
     items: [
       {
-        question: "How are samples handled?",
-        answer: "Sampling confirms artwork layout, color direction, fit, packaging notes, and construction before production planning."
+        question: "Can one order include multiple sizes?",
+        answer:
+          "Yes. B2B orders commonly include mixed size runs. Share the expected size spread early so sampling, packing, and carton planning can follow the buyer's channel."
       },
       {
-        question: "Can you support repeat wholesale programs?",
-        answer: "Yes. Repeat programs can be scoped around assortment logic, packaging rules, replenishment needs, and buyer-specific approval steps."
+        question: "What packaging options matter for European and US buyers?",
+        answer:
+          "Retail sleeves, belly bands, polybags, team packs, barcode labels, assortment labels, and private-label packaging should be scoped before production."
+      },
+      {
+        question: "Can packaging be private label?",
+        answer:
+          "Yes. Buyer-owned branding, label placement, sleeve artwork, hang tags, and carton markings can be reviewed as part of an OEM or private-label brief."
+      }
+    ]
+  },
+  {
+    name: "Order Process",
+    items: [
+      {
+        question: "What is the usual custom sock order flow?",
+        answer:
+          "The usual flow is RFQ intake, specification review, digital proof or sample direction, buyer approval, production planning, quality checkpoint, packing review, and shipping handoff."
+      },
+      {
+        question: "Do we approve a sample before bulk production?",
+        answer:
+          "For serious B2B orders, sample or proof approval is the cleanest way to confirm color, artwork placement, fit, construction, and packaging details before bulk production."
+      },
+      {
+        question: "Can repeat orders use the same specification?",
+        answer:
+          "Yes. Repeat programs should keep artwork, size spread, packaging, and SKU notes organized so the next production run is easier to confirm."
+      },
+      {
+        question: "How should urgent event orders be handled?",
+        answer:
+          "Mention the event date, delivery country, quantity, artwork status, and packaging needs at the start. Urgent orders depend on design complexity, approval speed, and production capacity."
+      }
+    ]
+  },
+  {
+    name: "Shipping & Delivery",
+    items: [
+      {
+        question: "Can orders ship to Europe and North America?",
+        answer:
+          "Yes. Destination country, preferred shipping method, delivery window, and any importer or retailer requirements should be included in the RFQ."
+      },
+      {
+        question: "What shipping details should buyers confirm early?",
+        answer:
+          "Confirm consignee details, carton marking needs, delivery address type, tax or importer information, and whether goods ship to a warehouse, team office, event site, or retail partner."
+      },
+      {
+        question: "Can packing and delivery be split by size or destination?",
+        answer:
+          "Split packing can be discussed for team programs, wholesale channels, and distributor orders. The packing logic should be confirmed before production is closed."
       }
     ]
   }
 ];
 ---
 
-<section class="rv-faq" data-rv-faq>
-  <div class="rv-faq__shell">
-    <div class="rv-faq__heading">
-      <p>Buyer questions</p>
-      <h2>RFQ details, proof requests, and custom sock decisions.</h2>
-    </div>
+<section class="vivipins-faq" data-vivipins-faq>
+  <div class="faq-shell">
+    <h2>Frequently Asked Questions (FAQ)</h2>
 
-    <div class="rv-faq__tabs" role="tablist" aria-label="FAQ categories">
+    <div class="faq-tabs" role="tablist" aria-label="FAQ categories">
       {categories.map((category, index) => (
         <button
-          class={index === 0 ? "rv-faq__tab active" : "rv-faq__tab"}
+          class={index === 0 ? "tab-button active" : "tab-button"}
           type="button"
           role="tab"
           aria-selected={index === 0 ? "true" : "false"}
@@ -76,16 +161,16 @@ const categories = [
       ))}
     </div>
 
-    <div class="rv-faq__panels">
+    <div class="faq-panels">
       {categories.map((category, categoryIndex) => (
-        <div class={categoryIndex === 0 ? "rv-faq__panel active" : "rv-faq__panel"} data-panel-index={categoryIndex}>
+        <div class={categoryIndex === 0 ? "faq-panel active" : "faq-panel"} data-panel-index={categoryIndex}>
           {category.items.map((item, itemIndex) => (
-            <article class={categoryIndex === 0 && itemIndex === 0 ? "rv-faq__item open" : "rv-faq__item"} data-faq-item>
-              <button type="button" class="rv-faq__question" data-faq-question>
+            <article class={categoryIndex === 0 && itemIndex === 0 ? "faq-item open" : "faq-item"} data-faq-item>
+              <button type="button" class="faq-question" data-faq-question>
                 <span>{itemIndex + 1}. {item.question}</span>
-                <span class="rv-faq__chevron" aria-hidden="true"></span>
+                <span class="chevron" aria-hidden="true"></span>
               </button>
-              <div class="rv-faq__answer" data-faq-answer>
+              <div class="faq-answer" data-faq-answer>
                 <p>{item.answer}</p>
               </div>
             </article>
@@ -97,8 +182,8 @@ const categories = [
 </section>
 
 <script>
-  const initVeloFitFaq = () => {
-    document.querySelectorAll<HTMLElement>("[data-rv-faq]").forEach((root) => {
+  const initVivipinsFaq = () => {
+    document.querySelectorAll<HTMLElement>("[data-vivipins-faq]").forEach((root) => {
       if (root.dataset.ready === "true") return;
       root.dataset.ready = "true";
 
@@ -131,191 +216,214 @@ const categories = [
     });
   };
 
-  initVeloFitFaq();
-  document.addEventListener("astro:page-load", initVeloFitFaq);
+  initVivipinsFaq();
+  document.addEventListener("astro:page-load", initVivipinsFaq);
 </script>
 
 <style>
-  .rv-faq {
+  .vivipins-faq {
+    max-width: 100%;
     overflow: hidden;
-    background: #faf9f6;
+    contain: inline-size layout paint style;
+    background: #ffffff;
     color: #111827;
+    font-family:
+      Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 58px 0;
   }
 
-  .rv-faq__shell {
-    width: min(1240px, calc(100% - 32px));
+  .faq-shell {
+    width: min(1500px, calc(100% - 32px));
     margin: 0 auto;
-    padding: 64px 0;
+    border: 1px solid #e2e7ee;
+    border-radius: 18px;
+    background: #ffffff;
+    padding: clamp(34px, 4vw, 54px) 24px;
+    box-shadow: 0 20px 54px rgba(16, 24, 40, 0.05);
   }
 
-  .rv-faq__heading {
-    display: grid;
-    gap: 10px;
-    margin-bottom: 28px;
-  }
-
-  .rv-faq__heading p {
-    margin: 0;
-    color: #18a058;
-    font-size: 12px;
+  h2 {
+    margin: 0 0 28px;
+    color: #111827;
+    font-size: clamp(34px, 4.2vw, 64px);
+    line-height: 1;
     font-weight: 950;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .rv-faq h2 {
-    max-width: 860px;
-    margin: 0;
-    font-size: clamp(32px, 4vw, 56px);
-    font-weight: 900;
-    line-height: 1.05;
     letter-spacing: 0;
   }
 
-  .rv-faq__tabs {
+  .faq-tabs {
     display: flex;
+    gap: 14px;
     align-items: center;
-    gap: 10px;
     overflow-x: auto;
     border: 1px solid #e2e3e7;
-    background: #fffdf9;
+    border-radius: 16px;
+    background: #ffffff;
     padding: 8px;
     scrollbar-width: thin;
   }
 
-  .rv-faq__tab {
+  .tab-button {
     flex: 0 0 auto;
     border: 0;
+    border-radius: 10px;
     background: transparent;
     color: #1f2430;
-    cursor: pointer;
-    padding: 13px 18px;
-    font-size: 14px;
+    padding: 12px 16px;
+    font-size: 13px;
     font-weight: 850;
-    transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+    cursor: pointer;
+    transition:
+      background 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
   }
 
-  .rv-faq__tab:hover {
+  .tab-button:hover {
     transform: translateY(-2px);
   }
 
-  .rv-faq__tab.active {
+  .tab-button.active {
     background: #050505;
     color: #fff;
   }
 
-  .rv-faq__panels {
-    margin-top: 28px;
+  .faq-panels {
+    margin-top: 24px;
   }
 
-  .rv-faq__panel {
+  .faq-panel {
     display: none;
     gap: 12px;
   }
 
-  .rv-faq__panel.active {
+  .faq-panel.active {
     display: grid;
   }
 
-  .rv-faq__item {
+  .faq-item {
     overflow: hidden;
     border: 1px solid #e0e3e8;
-    background: #fffdf8;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 1px 0 rgba(17, 24, 39, 0.02);
   }
 
-  .rv-faq__question {
+  .faq-question {
     display: flex;
     width: 100%;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 16px;
     border: 0;
     background: transparent;
     color: #121826;
-    cursor: pointer;
-    padding: 24px 22px;
+    padding: 20px 22px;
     text-align: left;
-    font-size: clamp(17px, 2vw, 25px);
+    font-size: clamp(15px, 1.35vw, 18px);
+    line-height: 1.3;
     font-weight: 850;
-    line-height: 1.24;
+    cursor: pointer;
   }
 
-  .rv-faq__chevron {
+  .chevron {
     position: relative;
     flex: 0 0 auto;
     width: 24px;
     height: 24px;
   }
 
-  .rv-faq__chevron::before,
-  .rv-faq__chevron::after {
+  .chevron::before,
+  .chevron::after {
     position: absolute;
     top: 11px;
     width: 14px;
     height: 4px;
+    border-radius: 999px;
     background: #14191f;
     content: "";
     transition: transform 170ms ease;
   }
 
-  .rv-faq__chevron::before {
+  .chevron::before {
     left: 1px;
     transform: rotate(45deg);
   }
 
-  .rv-faq__chevron::after {
+  .chevron::after {
     right: 1px;
     transform: rotate(-45deg);
   }
 
-  .rv-faq__item.open .rv-faq__chevron::before {
+  .faq-item.open .chevron::before {
     transform: rotate(-45deg);
   }
 
-  .rv-faq__item.open .rv-faq__chevron::after {
+  .faq-item.open .chevron::after {
     transform: rotate(45deg);
   }
 
-  .rv-faq__answer {
+  .faq-answer {
     display: grid;
     grid-template-rows: 0fr;
     transition: grid-template-rows 180ms ease;
   }
 
-  .rv-faq__answer > p {
+  .faq-answer > p {
     min-height: 0;
-    margin: 0;
     overflow: hidden;
+    margin: 0;
     padding: 0 22px;
     color: #2e333b;
-    font-size: clamp(16px, 1.6vw, 21px);
-    line-height: 1.45;
+    font-size: clamp(14px, 1.05vw, 15px);
+    line-height: 1.58;
+    letter-spacing: 0;
   }
 
-  .rv-faq__item.open .rv-faq__answer {
+  .faq-item.open .faq-answer {
     grid-template-rows: 1fr;
   }
 
-  .rv-faq__item.open .rv-faq__answer > p {
-    padding-bottom: 26px;
+  .faq-item.open .faq-answer > p {
+    padding-bottom: 22px;
   }
 
   @media (max-width: 720px) {
-    .rv-faq__shell {
-      width: min(100% - 20px, 1240px);
-      padding: 42px 0;
+    .vivipins-faq {
+      padding: 34px 0;
     }
 
-    .rv-faq__tab {
-      padding: 11px 13px;
-      font-size: 13px;
+    .faq-shell {
+      width: min(100% - 20px, 1500px);
+      border-radius: 14px;
+      padding: 32px 12px;
     }
 
-    .rv-faq__question {
-      padding: 18px 16px;
+    h2 {
+      margin-bottom: 20px;
+      font-size: clamp(28px, 9vw, 38px);
     }
 
-    .rv-faq__answer > p {
+    .faq-tabs {
+      gap: 8px;
+      border-radius: 12px;
+    }
+
+    .tab-button {
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .faq-panels {
+      margin-top: 20px;
+    }
+
+    .faq-question {
+      padding: 16px 14px;
+      font-size: 15px;
+    }
+
+    .faq-answer > p {
       padding-right: 16px;
       padding-left: 16px;
     }

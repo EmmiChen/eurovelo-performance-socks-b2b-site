@@ -1,8 +1,8 @@
 ---
 import AssetFigure from "@/components/common/AssetFigure.astro";
 import Container from "@/components/common/Container.astro";
-import PageHero from "@/components/common/PageHero.astro";
 import BaseLayout from "@/components/layout/BaseLayout.astro";
+import SolutionHero from "@/components/solutions/SolutionHero.astro";
 import { productCategories, solutions } from "@/data/content";
 import { getAsset } from "@/data/site";
 import { siteTitle } from "@/utils/seo";
@@ -13,16 +13,8 @@ export function getStaticPaths() {
 
 const { solution } = Astro.props;
 ---
-<BaseLayout title={siteTitle(solution.title)} description={solution.summary} canonical={`/solutions/${solution.slug}`}>
-  <PageHero
-    kicker="Buyer solution"
-    title={solution.title}
-    body={solution.summary}
-    primaryHref={`/request-a-quote?buyer=${solution.slug}`}
-    primaryLabel="Start RFQ"
-    secondaryHref="/products"
-    secondaryLabel="View products"
-  />
+<BaseLayout title={siteTitle(solution.title)} description={solution.summary} canonical={`/solutions/${solution.slug}`} headerVariant="hero-overlay">
+  <SolutionHero solution={solution} />
   <section class="bg-paper py-16">
     <Container className="grid gap-9 lg:grid-cols-[1fr_0.9fr]">
       <div class="rounded-[8px] border border-line bg-white p-6">
