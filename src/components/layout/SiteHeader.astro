@@ -5,9 +5,9 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "hero-ove
 ---
 {variant === "hero-overlay" ? (
   <header class="home-hero-nav" aria-label="Homepage navigation">
-    <a href="/" class="home-hero-nav__brand" aria-label="EuroVelo home">
-      <span>EV</span>
-      <strong>EuroVelo</strong>
+    <a href="/" class="home-hero-nav__brand" aria-label="VeloFit home">
+      <span>VF</span>
+      <strong>VeloFit</strong>
     </a>
 
     <nav class="home-hero-nav__pill" aria-label="Main navigation">
@@ -37,10 +37,10 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "hero-ove
 ) : (
   <header class="site-header sticky top-0 z-40 text-ink">
     <Container className="flex h-[78px] items-center justify-between gap-4">
-      <a href="/" class="group flex min-w-0 items-center gap-3" aria-label="EuroVelo home">
+      <a href="/" class="group flex min-w-0 items-center gap-3" aria-label="VeloFit home">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-lockup">
-          <span class="brand-name">EuroVelo</span>
+          <span class="brand-name">VeloFit</span>
           <span class="brand-kicker">Performance supplier</span>
         </span>
       </a>

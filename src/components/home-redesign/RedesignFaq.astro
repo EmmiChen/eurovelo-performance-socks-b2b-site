@@ -97,7 +97,7 @@ const categories = [
 </section>
 
 <script>
-  const initEuroVeloFaq = () => {
+  const initVeloFitFaq = () => {
     document.querySelectorAll<HTMLElement>("[data-rv-faq]").forEach((root) => {
       if (root.dataset.ready === "true") return;
       root.dataset.ready = "true";
@@ -131,8 +131,8 @@ const categories = [
     });
   };
 
-  initEuroVeloFaq();
-  document.addEventListener("astro:page-load", initEuroVeloFaq);
+  initVeloFitFaq();
+  document.addEventListener("astro:page-load", initVeloFitFaq);
 </script>
 
 <style>

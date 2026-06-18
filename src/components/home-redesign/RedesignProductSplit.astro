@@ -1,48 +1,47 @@
 ---
-const products = [
+const trustItems = [
   {
-    label: "Retail range",
-    title: "Road",
-    href: "/products/road-cycling-socks",
-    image: "/assets/category/category-road-cycling-sock.svg",
-    alt: "Road cycling sock category graphic"
+    label: "Sample control",
+    title: "Sample first",
+    body: "Review fit, knit, logo position, and packaging direction before bulk order approval.",
+    note: "Approval before bulk"
   },
   {
-    label: "Team program",
-    title: "Custom",
-    href: "/products/custom-team-socks",
-    image: "/assets/category/category-team-custom-sock.svg",
-    alt: "Custom team cycling sock category graphic"
+    label: "Proof package",
+    title: "QC ready",
+    body: "Artwork scope, material notes, size range, and inspection needs are organized in the RFQ flow.",
+    note: "Buyer-ready docs"
   }
 ];
 ---
 
-<section class="rv-products" aria-label="Product category entry">
-  <a class="rv-products__brand" href="/products" aria-label="EuroVelo product library">
+<section class="rv-products" aria-label="VeloFit buyer trust bar">
+  <div class="rv-products__brand" aria-label="Buyer trust summary">
     <div>
-      <p>Product library</p>
-      <h2>VELOKNIT</h2>
-      <span>performance socks for RFQ-led buyers</span>
+      <p>Trust bar</p>
+      <h2>BUYER<br />READY</h2>
+      <span>RFQ evidence for custom cycling sock programs</span>
     </div>
-  </a>
+  </div>
 
-  {products.map((product) => (
-    <a class="rv-products__tile" href={product.href} aria-label={`View ${product.title} cycling socks`}>
-      <img src={product.image} alt={product.alt} loading="lazy" />
+  {trustItems.map((item) => (
+    <article class="rv-products__tile">
       <span class="rv-products__shade"></span>
+      <span class="rv-products__mark" aria-hidden="true"></span>
       <span class="rv-products__copy">
-        <small>{product.label}</small>
-        <strong>{product.title}</strong>
-        <em>View category</em>
+        <small>{item.label}</small>
+        <strong>{item.title}</strong>
+        <span>{item.body}</span>
+        <em>{item.note}</em>
       </span>
-    </a>
+    </article>
   ))}
 </section>
 
 <style>
   .rv-products {
     display: grid;
-    min-height: 660px;
+    min-height: 520px;
     grid-template-columns: minmax(340px, 1.7fr) repeat(2, minmax(240px, 1fr));
     overflow: hidden;
     background: #101417;
@@ -62,7 +61,7 @@ const products = [
     place-items: center;
     border-right: 1px solid rgb(255 255 255 / 16%);
     background:
-      linear-gradient(135deg, #0f2f31 0%, #18a058 52%, #101417 100%),
+      linear-gradient(135deg, #083b32 0%, #18a058 54%, #0b1713 100%),
       #18a058;
     text-align: center;
   }
@@ -94,9 +93,9 @@ const products = [
   .rv-products__brand h2 {
     margin: 0;
     color: #fff;
-    font-size: clamp(58px, 7.1vw, 112px);
+    font-size: clamp(52px, 6.2vw, 96px);
     font-weight: 950;
-    line-height: 0.86;
+    line-height: 0.88;
     letter-spacing: 0;
   }
 
@@ -104,41 +103,63 @@ const products = [
     display: block;
     margin-top: 26px;
     color: rgb(255 255 255 / 88%);
-    font-size: clamp(17px, 1.6vw, 28px);
+    font-size: clamp(16px, 1.35vw, 22px);
     font-weight: 760;
     line-height: 1.2;
   }
 
   .rv-products__tile {
     place-items: center;
-    background: #f4f7f5;
-  }
-
-  .rv-products__tile img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 520ms ease;
-  }
-
-  .rv-products__tile:hover img {
-    transform: scale(1.04);
+    border-left: 1px solid rgb(16 20 23 / 12%);
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 72%) 0%, rgb(232 235 232 / 74%) 100%),
+      repeating-linear-gradient(0deg, rgb(16 20 23 / 6%) 0 1px, transparent 1px 48px),
+      #eef1ee;
   }
 
   .rv-products__shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgb(0 0 0 / 5%) 0%, rgb(0 0 0 / 58%) 100%);
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 16%) 0%, rgb(16 20 23 / 52%) 100%),
+      radial-gradient(circle at 50% 18%, rgb(255 255 255 / 52%) 0 18%, transparent 46%);
+  }
+
+  .rv-products__mark {
+    position: absolute;
+    inset: auto auto 8% 50%;
+    width: min(48vw, 360px);
+    aspect-ratio: 1 / 1.28;
+    border-radius: 52% 48% 46% 54% / 48% 50% 50% 52%;
+    background: #a93025;
+    opacity: 0.9;
+    transform: translateX(-50%) rotate(5deg);
+  }
+
+  .rv-products__tile:nth-child(2) .rv-products__mark {
+    background: #101417;
+    transform: translateX(-50%) rotate(-8deg);
+  }
+
+  .rv-products__mark::after {
+    position: absolute;
+    right: 12%;
+    bottom: 58%;
+    left: 12%;
+    height: 10px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 72%);
+    content: "";
+    transform: rotate(-11deg);
   }
 
   .rv-products__copy {
     position: relative;
     display: grid;
     justify-items: center;
-    gap: 18px;
-    padding: 28px;
+    gap: 16px;
+    max-width: 410px;
+    padding: 28px clamp(22px, 3vw, 42px);
     text-align: center;
   }
 
@@ -152,7 +173,7 @@ const products = [
 
   .rv-products__copy strong {
     color: #fff;
-    font-size: clamp(34px, 4vw, 58px);
+    font-size: clamp(34px, 4.1vw, 64px);
     font-weight: 950;
     line-height: 0.95;
     letter-spacing: 0;
@@ -160,10 +181,18 @@ const products = [
     text-transform: uppercase;
   }
 
+  .rv-products__copy span {
+    color: rgb(255 255 255 / 86%);
+    font-size: clamp(14px, 1vw, 16px);
+    font-weight: 720;
+    line-height: 1.55;
+    text-shadow: 0 10px 22px rgb(0 0 0 / 28%);
+  }
+
   .rv-products__copy em {
     display: inline-grid;
-    min-height: 58px;
-    min-width: 190px;
+    min-height: 56px;
+    min-width: 210px;
     place-items: center;
     background: #fff;
     color: #101417;
@@ -172,13 +201,6 @@ const products = [
     font-weight: 950;
     letter-spacing: 0.09em;
     text-transform: uppercase;
-    transition: transform 180ms ease, background 180ms ease, color 180ms ease;
-  }
-
-  .rv-products__tile:hover .rv-products__copy em {
-    transform: translateY(-3px);
-    background: #101417;
-    color: #fff;
   }
 
   @media (max-width: 980px) {
@@ -189,18 +211,40 @@ const products = [
 
     .rv-products__brand,
     .rv-products__tile {
-      min-height: 430px;
+      min-height: 360px;
     }
   }
 
   @media (max-width: 640px) {
+    .rv-products {
+      margin-top: 0;
+    }
+
     .rv-products__brand,
     .rv-products__tile {
-      min-height: 360px;
+      min-height: 300px;
     }
 
     .rv-products__brand div {
       width: min(100% - 36px, 620px);
+    }
+
+    .rv-products__brand h2 {
+      font-size: clamp(44px, 15vw, 64px);
+    }
+
+    .rv-products__brand span {
+      margin-top: 18px;
+      font-size: 16px;
+    }
+
+    .rv-products__copy {
+      gap: 12px;
+      padding: 24px 18px;
+    }
+
+    .rv-products__copy strong {
+      font-size: clamp(34px, 13vw, 48px);
     }
 
     .rv-products__copy em {

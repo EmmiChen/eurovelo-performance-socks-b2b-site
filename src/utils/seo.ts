@@ -3,5 +3,5 @@ export function absoluteUrl(path = "/") {
 }
 
 export function siteTitle(page?: string) {
-  return page ? `${page} | EuroVelo Performance Socks` : "EuroVelo Performance Socks";
+  return page ? `${page} | VeloFit Performance Socks` : "VeloFit Performance Socks";
 }

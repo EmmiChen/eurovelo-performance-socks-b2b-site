@@ -1,12 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EuroVelo">
-  <rect width="64" height="64" fill="#0b0d0f"/>
-  <path d="M8 39 32 8l24 31H45L36 25l-4 8-4-8-9 14H8Z" fill="url(#g)"/>
-  <path d="M14 48h36" stroke="#8ee6e0" stroke-width="4" stroke-linecap="square"/>
-  <defs>
-    <linearGradient id="g" x1="8" y1="8" x2="56" y2="48" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ff3d1f"/>
-      <stop offset=".56" stop-color="#ff9a3d"/>
-      <stop offset="1" stop-color="#8ee6e0"/>
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VeloFit">
+  <rect width="64" height="64" rx="18" fill="#101417"/>
+  <path d="M40 9 55 9 35 55 20 55Z" fill="#b8ff00"/>
+  <path d="M14 20h9l7 22 7-22h9L34 48h-8L14 20Z" fill="#ffffff"/>
+  <path d="M18 47h28" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
 </svg>
