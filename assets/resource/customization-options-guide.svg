@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Customization options guide for custom socks</title>
+  <desc id="desc">A white background customization guide showing sock height, logo methods, packaging, tag options, color matching, and artwork files.</desc>
+  <rect width="1800" height="1100" fill="#fffdfa"/>
+  <rect x="70" y="66" width="1660" height="968" rx="34" fill="#f7f8f5" stroke="#d9ddd7" stroke-width="4"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#101214">
+    <text x="122" y="142" font-size="54" font-weight="900" letter-spacing="2">CUSTOMIZATION OPTIONS</text>
+    <text x="124" y="190" font-size="25" font-weight="650" fill="#515955">Use this map to brief logo, height, material, packaging, and proof needs before sampling.</text>
+  </g>
+  <g transform="translate(116 260)">
+    <rect x="0" y="0" width="510" height="310" rx="22" fill="#fff" stroke="#d5dad5" stroke-width="3"/>
+    <text x="34" y="58" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="900" fill="#101214">SOCK HEIGHT</text>
+    <g stroke="#111317" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M64 104c30 54 31 116 4 190-10 28 10 49 45 53h50"/>
+      <path d="M205 84c30 62 31 139 4 232-10 34 10 61 45 65h50"/>
+      <path d="M360 54c30 78 31 173 4 286-10 41 10 73 45 79h50"/>
+    </g>
+    <rect x="98" y="228" width="34" height="58" fill="#9ba29e"/>
+    <rect x="240" y="184" width="34" height="95" fill="#6b7470"/>
+    <rect x="395" y="124" width="34" height="150" fill="#101214"/>
+    <text x="34" y="278" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#525a56">No-show / crew / mid-calf</text>
+  </g>
+  <g transform="translate(650 260)">
+    <rect x="0" y="0" width="510" height="310" rx="22" fill="#fff" stroke="#d5dad5" stroke-width="3"/>
+    <text x="34" y="58" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="900" fill="#101214">LOGO METHOD</text>
+    <g font-family="Inter, Arial, sans-serif" font-weight="850" fill="#101214">
+      <rect x="34" y="100" width="132" height="132" rx="18" fill="#eef4f1" stroke="#c8d1ca" stroke-width="3"/>
+      <text x="63" y="172" font-size="24">Jacquard</text>
+      <rect x="190" y="100" width="132" height="132" rx="18" fill="#f4eee8" stroke="#d7c7b8" stroke-width="3"/>
+      <text x="222" y="172" font-size="24">Embroidery</text>
+      <rect x="346" y="100" width="132" height="132" rx="18" fill="#f0f2f7" stroke="#c9cfda" stroke-width="3"/>
+      <text x="378" y="157" font-size="24">Heat</text>
+      <text x="363" y="190" font-size="24">Transfer</text>
+    </g>
+    <text x="34" y="278" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#525a56">Pick by logo detail, color count, and feel.</text>
+  </g>
+  <g transform="translate(1184 260)">
+    <rect x="0" y="0" width="510" height="310" rx="22" fill="#fff" stroke="#d5dad5" stroke-width="3"/>
+    <text x="34" y="58" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="900" fill="#101214">PACKAGING</text>
+    <rect x="52" y="112" width="118" height="154" rx="12" fill="#f5f0e8" stroke="#101214" stroke-width="4"/>
+    <rect x="78" y="142" width="66" height="66" fill="#fffdfa" stroke="#101214" stroke-width="3"/>
+    <text x="80" y="181" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="900" fill="#101214">LOGO</text>
+    <rect x="214" y="112" width="94" height="154" rx="12" fill="#fff" stroke="#101214" stroke-width="4"/>
+    <line x1="226" y1="152" x2="296" y2="152" stroke="#101214" stroke-width="4"/>
+    <line x1="226" y1="190" x2="296" y2="190" stroke="#101214" stroke-width="4"/>
+    <rect x="352" y="112" width="104" height="154" rx="18" fill="#101214"/>
+    <text x="376" y="181" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="900" fill="#fffdfa">BOX</text>
+    <text x="34" y="278" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#525a56">Sleeve / hangtag / belly band / box.</text>
+  </g>
+  <g transform="translate(116 620)" font-family="Inter, Arial, sans-serif">
+    <rect x="0" y="0" width="1578" height="328" rx="24" fill="#fff" stroke="#d5dad5" stroke-width="3"/>
+    <text x="38" y="66" font-size="30" font-weight="900" fill="#101214">BRIEF CHECKLIST</text>
+    <g font-size="25" font-weight="820" fill="#101214">
+      <text x="38" y="134">01. Height</text>
+      <text x="38" y="202">No-show / ankle / crew / mid-calf</text>
+      <text x="438" y="134">02. Logo</text>
+      <text x="438" y="202">Jacquard / embroidery / transfer</text>
+      <text x="838" y="134">03. Color</text>
+      <text x="838" y="202">Pantone target / yarn match</text>
+      <text x="1238" y="134">04. Files</text>
+      <text x="1238" y="202">AI / EPS / SVG / PDF</text>
+    </g>
+    <g stroke="#d5dad5" stroke-width="3">
+      <line x1="396" y1="96" x2="396" y2="270"/>
+      <line x1="796" y1="96" x2="796" y2="270"/>
+      <line x1="1196" y1="96" x2="1196" y2="270"/>
+    </g>
+  </g>
+</svg>
