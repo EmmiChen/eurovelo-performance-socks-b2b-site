@@ -1,53 +1,35 @@
 ---
+import { productDrops, type ProductDropWithUrl } from "@/data/productDrops";
 import { withBase } from "@/utils/paths";
 
-const gallery = [
-  {
-    src: "https://sockeloen.com/cdn/shop/files/Sockeloen-Fastest-sock-on-the-planet-468-all-white-aero-socks_1_OUTSIDE_3D_871c2509-0a34-42d9-9576-babc09d1b212.png?v=1744214757&width=1445",
-    alt: "All-white custom aero cycling sock side view"
-  },
-  {
-    src: "https://sockeloen.com/cdn/shop/files/Fastestsockontheplanet468allwhiteaerosocks_7_FRONT_3D_ee8c1745-0d87-4979-bb37-315a32bf256c.png?v=1744214757&width=1445",
-    alt: "All-white custom aero cycling sock front view"
-  },
-  {
-    src: "https://sockeloen.com/cdn/shop/files/Sockeloen-Fastest-sock-on-the-planet-468-all-white-aero-socks_5_ANGLE_3D_7a3aaf7d-2bf6-4b76-9b97-12e960b1bb80.png?v=1744214757&width=1445",
-    alt: "All-white custom aero cycling sock angled view"
-  },
-  {
-    src: "https://sockeloen.com/cdn/shop/files/Sockeloen-Fastest-sock-on-the-planet-468-all-white-aero-socks_3_BACKSIDE_3D_2d7d5338-a892-46aa-b8b7-e69b218904f5.png?v=1744214757&width=1445",
-    alt: "All-white custom aero cycling sock back view"
-  }
-];
+interface Props {
+  product?: ProductDropWithUrl;
+}
 
-const features = [
-  "OEM and team orders",
-  "Aero rib cuff option",
-  "Logo-ready white base",
-  "Knitted or printed artwork",
-  "Custom packaging available"
-];
+const product = Astro.props.product ?? productDrops[0];
+const gallery = product.gallery;
+const features = product.features;
 
 const detailFeatures = [
   {
-    label: "Aero cuff",
-    subtext: "ribbed race profile",
-    image: "https://sockeloen.com/cdn/shop/files/Sideview_AERO_White_Frontlogo.png?v=1776239460&width=700"
+    label: "Primary view",
+    subtext: "sample direction",
+    image: product.primaryImage
   },
   {
-    label: "Clean logo zone",
-    subtext: "built for brand marks",
-    image: "https://sockeloen.com/cdn/shop/files/Fastestsockontheplanet468allwhiteaerosocks_7_FRONT_3D_ee8c1745-0d87-4979-bb37-315a32bf256c.png?v=1744214757&width=700"
+    label: "Alternate view",
+    subtext: "proofing reference",
+    image: product.hoverImage
   },
   {
-    label: "White sample base",
-    subtext: "easy to approve",
-    image: "https://sockeloen.com/cdn/shop/files/Sockeloen-Fastest-sock-on-the-planet-468-all-white-aero-socks_5_ANGLE_3D_7a3aaf7d-2bf6-4b76-9b97-12e960b1bb80.png?v=1744214757&width=700"
+    label: "Custom path",
+    subtext: "packaging ready",
+    image: product.primaryImage
   }
 ];
 ---
 
-<section class="sockclub-detail" aria-label="Custom aero cycling socks product detail" data-product-gallery>
+<section class="sockclub-detail" aria-label={`${product.title} product detail`} data-product-gallery>
   <div class="media-column">
     <div class="thumbs" aria-label="Product media thumbnails">
       {gallery.map((item, index) => (
@@ -70,15 +52,15 @@ const detailFeatures = [
   </div>
 
   <div class="info-column">
-    <p class="item-number">Item #: AERO-468</p>
-    <h2>Custom Aero Cycling Socks</h2>
-    <div class="rating" aria-label="4.9 rating from 1,926 custom sock reviews">
+    <p class="item-number">Item #: {product.itemNumber}</p>
+    <h2>{product.detailTitle}</h2>
+    <div class="rating" aria-label={`${product.rating} rating from custom sock reviews`}>
       <span aria-hidden="true">★★★★★</span>
-      <strong>4.9 (1,926 reviews)</strong>
+      <strong>{product.rating} custom sample rating</strong>
     </div>
 
     <div class="price-card">
-      <h3>Built for custom team runs</h3>
+      <h3>{product.detailSubtitle}</h3>
       <p>See pricing details</p>
       <div class="feature-list">
         {features.map((feature) => (
@@ -87,7 +69,7 @@ const detailFeatures = [
       </div>
     </div>
 
-    <a class="cta" href={withBase("/request-a-quote?source=product-detail")}>Request Custom Samples</a>
+    <a class="cta" href={withBase(`/request-a-quote?source=product-detail&product=${product.slug}`)}>Request Custom Samples</a>
 
     <div class="round-features">
       {detailFeatures.map((feature) => (
@@ -100,19 +82,16 @@ const detailFeatures = [
     </div>
 
     <div class="header-card">
-      <img src="https://sockeloen.com/cdn/shop/files/Sockeloen-Fastest-sock-on-the-planet-468-all-white-aero-socks_1_OUTSIDE_3D_871c2509-0a34-42d9-9576-babc09d1b212.png?v=1744214757&width=700" alt="White aero cycling sock custom sample" loading="lazy" />
+      <img src={product.hoverImage} alt={`${product.title} custom sample`} loading="lazy" />
       <div>
-        <h3>White-base sample first</h3>
-        <p>Start from a clean white aero sock, place the team or brand mark, then approve the artwork before moving into bulk production.</p>
+        <h3>Sample first</h3>
+        <p>Use this product direction as a visual reference, then adjust artwork, color, packaging, and quantity before bulk production.</p>
       </div>
     </div>
 
     <div class="details">
       <h3>Product details</h3>
-      <p>
-        A premium aero cycling sock direction for B2B buyers who need clean samples, sharp cuff branding, and production-ready custom runs
-        for clubs, events, distributors, and private-label cycling brands.
-      </p>
+      <p>{product.detailCopy}</p>
     </div>
   </div>
 </section>

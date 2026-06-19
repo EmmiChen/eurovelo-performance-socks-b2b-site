@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Sock height guide for custom sock buyers</title>
+  <desc id="desc">A clear sock height guide showing no show, ankle, quarter, micro crew, crew, boot, mid-calf, and over-the-calf sock heights.</desc>
+  <rect width="1800" height="1100" fill="#eef4f1"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#111317">
+    <text x="90" y="96" font-size="54" font-weight="900" letter-spacing="2">SOCK HEIGHT GUIDE</text>
+    <text x="92" y="146" font-size="25" font-weight="650" fill="#4f5755">Choose the right height before sampling. Useful for sports teams, retailers, events, and private label programs.</text>
+  </g>
+  <g stroke="#111317" stroke-width="6" stroke-linecap="round" fill="none">
+    <line x1="92" y1="193" x2="1708" y2="193"/>
+    <line x1="92" y1="955" x2="1708" y2="955"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif">
+    <g transform="translate(92 260)">
+      <path d="M42 48c44 82 46 183 7 304-17 51 14 93 68 99h79" fill="none" stroke="#15171a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M110 354h128" stroke="#15171a" stroke-width="5" stroke-dasharray="10 12"/>
+      <rect x="262" y="285" width="70" height="72" fill="#6d7471"/>
+      <text x="262" y="64" font-size="30" font-weight="900" fill="#111317">NO SHOW</text>
+      <text x="262" y="106" font-size="22" font-weight="760" fill="#414946">Hidden fit</text>
+      <text x="262" y="144" font-size="18" font-weight="650" fill="#59625f">Low-cut shoes</text>
+      <text x="262" y="172" font-size="18" font-weight="650" fill="#59625f">Retail basics</text>
+    </g>
+    <g transform="translate(540 260)">
+      <path d="M42 48c44 82 46 183 7 304-17 51 14 93 68 99h79" fill="none" stroke="#15171a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M110 314h128" stroke="#15171a" stroke-width="5" stroke-dasharray="10 12"/>
+      <rect x="262" y="245" width="70" height="112" fill="#6d7471"/>
+      <text x="262" y="64" font-size="30" font-weight="900" fill="#111317">ANKLE / 1/4</text>
+      <text x="262" y="106" font-size="22" font-weight="760" fill="#414946">Light coverage</text>
+      <text x="262" y="144" font-size="18" font-weight="650" fill="#59625f">Gym, running</text>
+      <text x="262" y="172" font-size="18" font-weight="650" fill="#59625f">Summer sports</text>
+    </g>
+    <g transform="translate(988 260)">
+      <path d="M42 48c44 82 46 183 7 304-17 51 14 93 68 99h79" fill="none" stroke="#15171a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M110 265h128" stroke="#15171a" stroke-width="5" stroke-dasharray="10 12"/>
+      <rect x="262" y="196" width="70" height="161" fill="#6d7471"/>
+      <text x="262" y="64" font-size="30" font-weight="900" fill="#111317">MICRO CREW</text>
+      <text x="262" y="106" font-size="22" font-weight="760" fill="#414946">Sport default</text>
+      <text x="262" y="144" font-size="18" font-weight="650" fill="#59625f">Cycling clubs</text>
+      <text x="262" y="172" font-size="18" font-weight="650" fill="#59625f">Team orders</text>
+    </g>
+    <g transform="translate(92 705)">
+      <path d="M42 -42c44 82 46 183 7 304-17 51 14 93 68 99h79" fill="none" stroke="#15171a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M110 170h128" stroke="#15171a" stroke-width="5" stroke-dasharray="10 12"/>
+      <rect x="262" y="66" width="70" height="201" fill="#6d7471"/>
+      <text x="262" y="-25" font-size="30" font-weight="900" fill="#111317">CREW</text>
+      <text x="262" y="17" font-size="22" font-weight="760" fill="#414946">Best B2B range</text>
+      <text x="262" y="55" font-size="18" font-weight="650" fill="#59625f">Merchandise</text>
+      <text x="262" y="83" font-size="18" font-weight="650" fill="#59625f">Wholesale packs</text>
+    </g>
+    <g transform="translate(540 705)">
+      <path d="M42 -42c44 82 46 183 7 304-17 51 14 93 68 99h79" fill="none" stroke="#15171a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M110 112h128" stroke="#15171a" stroke-width="5" stroke-dasharray="10 12"/>
+      <rect x="262" y="2" width="70" height="265" fill="#6d7471"/>
+      <text x="262" y="-25" font-size="30" font-weight="900" fill="#111317">MID-CALF</text>
+      <text x="262" y="17" font-size="22" font-weight="760" fill="#414946">Tall statement</text>
+      <text x="262" y="55" font-size="18" font-weight="650" fill="#59625f">Ski, golf, lifestyle</text>
+      <text x="262" y="83" font-size="18" font-weight="650" fill="#59625f">Premium programs</text>
+    </g>
+    <g transform="translate(988 705)">
+      <path d="M42 -42c44 82 46 183 7 304-17 51 14 93 68 99h79" fill="none" stroke="#15171a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M110 50h128" stroke="#15171a" stroke-width="5" stroke-dasharray="10 12"/>
+      <rect x="262" y="-56" width="70" height="323" fill="#6d7471"/>
+      <text x="262" y="-25" font-size="30" font-weight="900" fill="#111317">OVER-CALF</text>
+      <text x="262" y="17" font-size="22" font-weight="760" fill="#414946">Maximum coverage</text>
+      <text x="262" y="55" font-size="18" font-weight="650" fill="#59625f">Winter sports</text>
+      <text x="262" y="83" font-size="18" font-weight="650" fill="#59625f">Corporate gift sets</text>
+    </g>
+  </g>
+</svg>

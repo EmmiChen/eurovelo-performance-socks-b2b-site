@@ -1,6 +1,15 @@
 ---
 import Container from "../common/Container.astro";
+import { mainNav } from "@/data/navigation";
 import { withBase } from "@/utils/paths";
+
+const flowLinks = [
+  { href: withBase("/products"), label: "Choose products", note: "Sock types and product logic" },
+  { href: withBase("/solutions/cycling-brands"), label: "Pick buyer path", note: "Brand, team, event, or wholesale use" },
+  { href: withBase("/resources"), label: "Prepare details", note: "Design, material, size, MOQ guides" },
+  { href: withBase("/how-it-works"), label: "Review process", note: "RFQ to sample to shipment" },
+  { href: withBase("/request-a-quote"), label: "Start RFQ", note: "Send project basics" }
+];
 ---
 <footer class="site-footer">
   <Container className="py-14 sm:py-18 lg:py-20">
@@ -24,7 +33,7 @@ import { withBase } from "@/utils/paths";
       </div>
     </div>
 
-    <div class="grid gap-10 pt-10 lg:grid-cols-[1.2fr_1fr_1fr_1.15fr]">
+    <div class="grid gap-10 pt-10 lg:grid-cols-[1.2fr_0.9fr_1.15fr_1.15fr]">
       <div>
         <a href={withBase("/")} class="group inline-flex items-center gap-3" aria-label="VeloFit home">
           <span class="brand-mark brand-mark--footer" aria-hidden="true"></span>
@@ -40,41 +49,46 @@ import { withBase } from "@/utils/paths";
         </div>
       </div>
       <div>
-        <p class="footer-heading">Programs</p>
+        <p class="footer-heading">Navigation</p>
         <ul class="mt-4 space-y-3 text-[14px] font-semibold text-graphite">
-          <li><a class="footer-link" href={withBase("/products")}>Products</a></li>
-          <li><a class="footer-link" href={withBase("/customization")}>Customization</a></li>
-          <li><a class="footer-link" href={withBase("/manufacturing-quality")}>Manufacturing & Quality</a></li>
-          <li><a class="footer-link" href={withBase("/request-a-quote")}>Request a Quote</a></li>
+          {mainNav.map((item) => (
+            <li><a class="footer-link" href={item.href}>{item.label}</a></li>
+          ))}
+          <li><a class="footer-link" href={withBase("/request-a-quote")}>Request RFQ</a></li>
         </ul>
       </div>
       <div>
-        <p class="footer-heading">Buyer Paths</p>
-        <ul class="mt-4 space-y-3 text-[14px] font-semibold text-graphite">
-          <li><a class="footer-link" href={withBase("/solutions/cycling-brands")}>Cycling Brands</a></li>
-          <li><a class="footer-link" href={withBase("/solutions/clubs-teams")}>Clubs & Teams</a></li>
-          <li><a class="footer-link" href={withBase("/solutions/oem-private-label")}>OEM / Private Label</a></li>
-          <li><a class="footer-link" href={withBase("/resources")}>Resources</a></li>
-        </ul>
+        <p class="footer-heading">Buyer Flow</p>
+        <ol class="mt-4 space-y-3 text-[14px] font-semibold text-graphite">
+          {flowLinks.map((item) => (
+            <li>
+              <a class="footer-flow-link" href={item.href}>
+                <strong>{item.label}</strong>
+                <span>{item.note}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
       <div>
-        <p class="footer-heading">Contact</p>
+        <p class="footer-heading">RFQ Loop</p>
         <p class="mt-4 text-[14px] leading-7 text-graphite">
-          Use RFQ for product, catalog, sample, and private-label inquiries.
+          Browse product direction, check the buyer path, read the prep guides, then send one clear RFQ.
         </p>
         <div class="mt-6 flex gap-2" aria-label="Proof states">
-          <span class="footer-chip">OEM</span>
-          <span class="footer-chip">Teams</span>
-          <span class="footer-chip">Wholesale</span>
+          <span class="footer-chip">Products</span>
+          <span class="footer-chip">Guides</span>
+          <span class="footer-chip">RFQ</span>
         </div>
       </div>
     </div>
 
     <div class="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-[12px] font-bold uppercase tracking-[0.12em] text-steel sm:flex-row sm:items-center sm:justify-between">
       <p>© 2026 VeloFit. B2B cycling sock programs.</p>
-      <div class="flex gap-5">
-        <a class="hover:text-signal" href={withBase("/privacy")}>Privacy</a>
-        <a class="hover:text-signal" href={withBase("/terms")}>Terms</a>
+      <div class="flex flex-wrap gap-5">
+        {mainNav.map((item) => (
+          <a class="hover:text-signal" href={item.href}>{item.label}</a>
+        ))}
       </div>
     </div>
   </Container>

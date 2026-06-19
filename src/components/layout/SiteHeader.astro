@@ -2,6 +2,27 @@
 import { mainNav } from "@/data/navigation";
 import { withBase } from "@/utils/paths";
 const { variant = "default" } = Astro.props as { variant?: "default" | "hero-overlay" };
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const stripBase = (path: string) => {
+  if (basePath && path.startsWith(`${basePath}/`)) return path.slice(basePath.length) || "/";
+  if (basePath && path === basePath) return "/";
+  return path;
+};
+
+const normalizePath = (path: string) => {
+  const cleanPath = stripBase(path.split("?")[0] ?? "/");
+  return cleanPath.length > 1 ? cleanPath.replace(/\/$/, "") : cleanPath;
+};
+
+const currentPath = normalizePath(Astro.url.pathname);
+const navRoot = (href: string) => normalizePath(href).split("/")[1] ?? "";
+const isActive = (href: string) => {
+  const root = navRoot(href);
+  if (!root) return currentPath === "/";
+  return currentPath === `/${root}` || currentPath.startsWith(`/${root}/`);
+};
+const isRfqActive = isActive(withBase("/request-a-quote"));
 ---
 {variant === "hero-overlay" ? (
   <header class="home-hero-nav" aria-label="Homepage navigation">
@@ -12,11 +33,11 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "hero-ove
 
     <nav class="home-hero-nav__pill" aria-label="Main navigation">
       {mainNav.slice(0, 2).map((item) => (
-        <a href={item.href}>{item.label}</a>
+        <a class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined} href={item.href}>{item.label}</a>
       ))}
-      <a class="home-hero-nav__primary" href={withBase("/request-a-quote")}>Request RFQ</a>
+      <a class={isRfqActive ? "home-hero-nav__primary is-active" : "home-hero-nav__primary"} aria-current={isRfqActive ? "page" : undefined} href={withBase("/request-a-quote")}>Request RFQ</a>
       {mainNav.slice(2).map((item) => (
-        <a href={item.href}>{item.label}</a>
+        <a class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined} href={item.href}>{item.label}</a>
       ))}
     </nav>
 
@@ -27,9 +48,9 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "hero-ove
         <summary>Menu</summary>
         <nav aria-label="Mobile navigation">
           {mainNav.map((item) => (
-            <a href={item.href}>{item.label}</a>
+            <a class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined} href={item.href}>{item.label}</a>
           ))}
-          <a href={withBase("/request-a-quote")}>Request RFQ</a>
+          <a class={isRfqActive ? "is-active" : undefined} aria-current={isRfqActive ? "page" : undefined} href={withBase("/request-a-quote")}>Request RFQ</a>
         </nav>
       </details>
     </div>
@@ -43,11 +64,11 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "hero-ove
 
     <nav class="home-hero-nav__pill" aria-label="Main navigation">
       {mainNav.slice(0, 2).map((item) => (
-        <a href={item.href}>{item.label}</a>
+        <a class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined} href={item.href}>{item.label}</a>
       ))}
-      <a class="home-hero-nav__primary" href={withBase("/request-a-quote")}>Request RFQ</a>
+      <a class={isRfqActive ? "home-hero-nav__primary is-active" : "home-hero-nav__primary"} aria-current={isRfqActive ? "page" : undefined} href={withBase("/request-a-quote")}>Request RFQ</a>
       {mainNav.slice(2).map((item) => (
-        <a href={item.href}>{item.label}</a>
+        <a class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined} href={item.href}>{item.label}</a>
       ))}
     </nav>
 
@@ -58,9 +79,9 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "hero-ove
         <summary>Menu</summary>
         <nav aria-label="Mobile navigation">
           {mainNav.map((item) => (
-            <a href={item.href}>{item.label}</a>
+            <a class={isActive(item.href) ? "is-active" : undefined} aria-current={isActive(item.href) ? "page" : undefined} href={item.href}>{item.label}</a>
           ))}
-          <a href={withBase("/request-a-quote")}>Request RFQ</a>
+          <a class={isRfqActive ? "is-active" : undefined} aria-current={isRfqActive ? "page" : undefined} href={withBase("/request-a-quote")}>Request RFQ</a>
         </nav>
       </details>
     </div>

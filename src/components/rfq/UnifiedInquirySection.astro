@@ -1,0 +1,323 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props as Props;
+
+const typeOptions = ["Cycling socks", "Team socks", "Running socks", "Private label", "Gift / event socks"];
+const quantityOptions = ["100-299 pairs", "300-999 pairs", "1,000-4,999 pairs", "5,000+ pairs"];
+
+const sectionClass = compact ? "unified-rfq unified-rfq--compact" : "unified-rfq";
+---
+
+<section class={sectionClass} id="inquiry" aria-label="Request a custom sock quote">
+  <div class="rfq-shell">
+    <div class="rfq-copy">
+      <p class="rfq-eyebrow">Request RFQ</p>
+      <h2>Custom sock quote.</h2>
+    </div>
+
+    <form class="rfq-form" method="post">
+      <div class="rfq-grid">
+        <label>
+          <span>Name *</span>
+          <input name="name" autocomplete="name" required placeholder="Name" />
+        </label>
+
+        <label>
+          <span>Email *</span>
+          <input type="email" name="email" autocomplete="email" required placeholder="Email" />
+        </label>
+
+        <label>
+          <span>Company *</span>
+          <input name="company" autocomplete="organization" required placeholder="Company" />
+        </label>
+
+        <label>
+          <span>Type</span>
+          <span class="rfq-select">
+            <select name="sockType">
+              <option value="">Select type</option>
+              {typeOptions.map((item) => <option>{item}</option>)}
+            </select>
+          </span>
+        </label>
+
+        <label>
+          <span>Pairs</span>
+          <span class="rfq-select">
+            <select name="quantity">
+              <option value="">Select quantity</option>
+              {quantityOptions.map((item) => <option>{item}</option>)}
+            </select>
+          </span>
+        </label>
+      </div>
+
+      <div class="rfq-form__footer">
+        <button type="submit">Send RFQ</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .unified-rfq {
+    --ink: #101418;
+    --muted: #59636f;
+    --line: #dde5df;
+    --green: #b8ff00;
+    --signal: #18a058;
+    overflow: hidden;
+    background: #ffffff;
+    color: var(--ink);
+    padding: clamp(46px, 6vw, 82px) 0;
+  }
+
+  .unified-rfq--compact {
+    padding: clamp(42px, 5vw, 72px) 0;
+  }
+
+  .rfq-shell {
+    display: grid;
+    width: min(1160px, calc(100% - 40px));
+    margin: 0 auto;
+    grid-template-columns: minmax(240px, 0.48fr) minmax(0, 1fr);
+    gap: clamp(22px, 3.2vw, 42px);
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(24px, 3.4vw, 38px);
+  }
+
+  .rfq-copy {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+    max-width: 360px;
+  }
+
+  .rfq-eyebrow {
+    width: fit-content;
+    margin: 0;
+    color: #0f8f51;
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .rfq-copy h2 {
+    max-width: 360px;
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 950;
+    letter-spacing: 0;
+    line-height: 1.02;
+  }
+
+  .rfq-form {
+    min-width: 0;
+    border: 1px solid rgba(16, 20, 24, 0.1);
+    border-radius: 14px;
+    background: #ffffff;
+    padding: clamp(16px, 2.2vw, 24px);
+    box-shadow: 0 14px 34px rgba(16, 24, 40, 0.07);
+  }
+
+  .rfq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .rfq-form label {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    color: #151b22;
+    font-size: 11px;
+    font-weight: 850;
+    line-height: 1.2;
+  }
+
+  .rfq-form input,
+  .rfq-select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #dce5df;
+    border-radius: 12px;
+    background: #fbfcfb;
+    color: #101418;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: 0;
+    outline: none;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      background 160ms ease;
+  }
+
+  .rfq-form input,
+  .rfq-select {
+    height: 50px;
+  }
+
+  .rfq-form input {
+    padding: 0 14px;
+  }
+
+  .rfq-select {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, #ffffff 0%, #f5f8f6 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+  }
+
+  .rfq-select::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 8px;
+    height: 8px;
+    pointer-events: none;
+    border-right: 2px solid #101418;
+    border-bottom: 2px solid #101418;
+    opacity: .72;
+    transform: translateY(-65%) rotate(45deg);
+  }
+
+  .rfq-select select {
+    width: 100%;
+    height: 100%;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #101418;
+    cursor: pointer;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 760;
+    letter-spacing: 0;
+    outline: none;
+    padding: 0 42px 0 14px;
+  }
+
+  .rfq-form label:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .rfq-form input:focus,
+  .rfq-select:focus-within {
+    border-color: var(--signal);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(24, 160, 88, 0.11);
+  }
+
+  .rfq-form input::placeholder {
+    color: #94a0ad;
+    font-weight: 620;
+  }
+
+  .rfq-form__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 18px;
+  }
+
+  .rfq-form button {
+    min-height: 50px;
+    border: 0;
+    border-radius: 999px;
+    background: #101418;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 0 28px;
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    transition:
+      background 160ms ease,
+      box-shadow 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .rfq-form button:hover,
+  .rfq-form button:focus-visible {
+    background: var(--green);
+    color: #101418;
+    box-shadow: 0 16px 32px rgba(184, 255, 0, 0.26);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 980px) {
+    .rfq-shell {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .rfq-copy {
+      max-width: 760px;
+    }
+
+    .rfq-copy h2 {
+      max-width: 620px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .unified-rfq {
+      padding: 34px 0 46px;
+    }
+
+    .rfq-shell {
+      width: min(100% - 20px, 1320px);
+      padding-top: 28px;
+    }
+
+    .rfq-copy {
+      gap: 14px;
+    }
+
+    .rfq-copy h2 {
+      font-size: clamp(27px, 8vw, 34px);
+      line-height: 1;
+    }
+
+    .rfq-form {
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .rfq-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .rfq-form input,
+    .rfq-form select {
+      height: 48px;
+    }
+
+    .rfq-form__footer {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .rfq-form button {
+      width: 100%;
+    }
+  }
+</style>

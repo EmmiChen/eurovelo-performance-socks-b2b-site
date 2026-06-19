@@ -1,0 +1,277 @@
+---
+import { productDrops, type ProductDropWithUrl } from "@/data/productDrops";
+
+interface Props {
+  products?: ProductDropWithUrl[];
+}
+
+const products = (Astro.props.products ?? productDrops).map((product) => ({
+  ...product,
+  hoverImage: product.hoverImage || product.primaryImage
+}));
+---
+
+<section class="delcampo-latest-grid" aria-label="Latest product drops">
+  <div class="product-grid">
+    {products.map((product) => (
+      <article class="product-card">
+        <a class="media" href={product.url} aria-label={`View ${product.title}`}>
+          <span class="badge">{product.badge}</span>
+          <img class="product-image product-image--primary" src={product.primaryImage} alt={`${product.title} product view`} loading="lazy" />
+          <img class="product-image product-image--hover" src={product.hoverImage} alt={`${product.title} alternate product view`} loading="lazy" />
+          <span class="quick-add">+ Quick add</span>
+        </a>
+
+        <div class="product-info">
+          <div class="title-row">
+            <h3>{product.title}</h3>
+            <div class="rating" aria-label={`Rated ${product.rating} out of 5`}>
+              <span>{product.rating}</span>
+              <span aria-hidden="true">&#9733;</span>
+            </div>
+          </div>
+          <p>{product.price}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .delcampo-latest-grid {
+    --ink: #171717;
+    --muted: #5f5f5f;
+    --paper: #efefef;
+    --green: #38f12f;
+    --star: #06a84f;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 34px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1720px;
+    margin: 0 auto;
+    padding: 10px 10px 46px;
+  }
+
+  .product-card {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
+    background: #fff;
+  }
+
+  .media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 1 / 1.08;
+    border-radius: 8px 8px 0 0;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .product-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition:
+      opacity 180ms ease,
+      transform 220ms ease,
+      filter 220ms ease;
+  }
+
+  .product-image--primary {
+    object-fit: contain;
+    padding: 10% 8% 7%;
+  }
+
+  .product-image--hover {
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.015);
+  }
+
+  .badge {
+    position: absolute;
+    z-index: 3;
+    top: 24px;
+    left: 26px;
+    color: var(--ink);
+    font-size: clamp(12px, 1vw, 16px);
+    font-weight: 950;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  .quick-add {
+    position: absolute;
+    z-index: 4;
+    right: 8%;
+    bottom: 8%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: min(230px, 52%);
+    border-radius: 999px;
+    background: var(--green);
+    padding: 22px 28px;
+    color: #050505;
+    font-size: clamp(16px, 1.6vw, 28px);
+    font-weight: 950;
+    line-height: 1;
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 170ms ease,
+      transform 170ms ease,
+      background 170ms ease;
+  }
+
+  .media:hover .product-image--primary,
+  .media:focus-visible .product-image--primary {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+
+  .media:hover .product-image--hover,
+  .media:focus-visible .product-image--hover {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(0.98);
+  }
+
+  .media:hover .quick-add,
+  .media:focus-visible .quick-add {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .media:hover .badge,
+  .media:focus-visible .badge {
+    border-radius: 999px;
+    background: #fff;
+    padding: 11px 16px;
+  }
+
+  .media:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: -3px;
+  }
+
+  .product-info {
+    padding: 28px 26px 30px;
+    background: #fff;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .title-row h3 {
+    max-width: 72%;
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(18px, 1.55vw, 28px);
+    font-weight: 950;
+    letter-spacing: 0;
+    line-height: 1.07;
+  }
+
+  .product-info p {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: clamp(20px, 1.8vw, 31px);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .rating {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-size: clamp(18px, 1.6vw, 28px);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .rating span:last-child {
+    color: var(--star);
+    font-size: 1.16em;
+    line-height: 0.8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-image,
+    .quick-add {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .product-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 20px;
+      padding: 10px 10px 36px;
+    }
+  }
+
+  @media (max-width: 840px) {
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-add {
+      min-width: 54%;
+      padding: 17px 20px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      padding: 8px 8px 30px;
+    }
+
+    .media {
+      aspect-ratio: 1 / 1.02;
+    }
+
+    .badge {
+      top: 18px;
+      left: 18px;
+    }
+
+    .product-info {
+      padding: 22px 18px 24px;
+    }
+  }
+</style>

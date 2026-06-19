@@ -1,22 +1,8 @@
 ---
-import Container from "@/components/common/Container.astro";
-import PageHero from "@/components/common/PageHero.astro";
 import BaseLayout from "@/components/layout/BaseLayout.astro";
-import RFQForm from "@/components/rfq/RFQForm.astro";
+import UnifiedInquirySection from "@/components/rfq/UnifiedInquirySection.astro";
 import { siteTitle } from "@/utils/seo";
 ---
 <BaseLayout title={siteTitle("Request a Quote")} description="Request a quote for B2B cycling sock programs, custom team socks, wholesale, and private-label orders." canonical="/request-a-quote" noindex>
-  <PageHero
-    kicker="Request a quote"
-    title="Tell us what you want to build."
-    body="Share your buyer type, product category, quantity range, artwork status, packaging needs, and timeline. Keep it brief; the form will guide the rest."
-    primaryLabel="RFQ form"
-    secondaryHref="/resources/rfq-checklist"
-    secondaryLabel="RFQ checklist"
-  />
-  <section class="bg-paper py-16">
-    <Container>
-      <RFQForm />
-    </Container>
-  </section>
+  <UnifiedInquirySection />
 </BaseLayout>

@@ -48,6 +48,61 @@ export const faqs = [
 
 export const resourceItems: ResourceItem[] = [
   {
+    slug: "design-guide",
+    title: "Design Guide",
+    summary: "Logo placement, sock height sketches, color matching, file format rules, and design template notes.",
+    type: "Design Guide",
+    sections: [
+      { heading: "Logo position", body: "Common positions include cuff, side leg, back calf, ankle, and foot. Choose based on sock height and how the product will be photographed or packed." },
+      { heading: "Color match", body: "Share Pantone, kit colors, or brand color references early. Sampling is the safest way to confirm yarn, print, and screen color differences." },
+      { heading: "File setup", body: "Vector AI, EPS, SVG, or high-resolution PNG files are preferred. Keep logos clean, readable, and separated from background mockups." }
+    ]
+  },
+  {
+    slug: "materials-guide",
+    title: "Materials Guide",
+    summary: "Cotton, nylon, merino, bamboo, and polyester options explained by performance, feel, and use case.",
+    type: "Materials Guide",
+    sections: [
+      { heading: "Performance yarns", body: "Nylon and polyester blends are common for sports socks because they support shape retention, durability, and quicker drying." },
+      { heading: "Natural feel", body: "Cotton, bamboo, and merino wool are useful when softness, warmth, odor control, or casual comfort matters more than race-day performance." },
+      { heading: "Use case match", body: "Cycling, running, gift, retail, and private-label lines may need different yarn mixes. Confirm the channel before locking material." }
+    ]
+  },
+  {
+    slug: "size-fit-guide",
+    title: "Size & Fit Guide",
+    summary: "EU, US, and UK size logic plus no-show, ankle, crew, and knee-high sock height notes.",
+    type: "Size & Fit Guide",
+    sections: [
+      { heading: "Size conversion", body: "Use EU, US, and UK references as a starting point, then confirm target market and buyer expectations before production." },
+      { heading: "Sock height", body: "No-show, ankle, crew, and knee-high socks each change logo space, packaging look, and size grading." },
+      { heading: "Age group", body: "Adult and children sizes should be scoped separately. Mixed-size team orders need a clear size spread before quote." }
+    ]
+  },
+  {
+    slug: "customization-options",
+    title: "Customization Options",
+    summary: "A quick view of cuff height, logo method, packaging type, hang tag style, and retail presentation options.",
+    type: "Customization Options",
+    sections: [
+      { heading: "Sock body", body: "Adjust cuff height, yarn mix, compression feel, color blocking, and logo placement according to the program." },
+      { heading: "Logo method", body: "Embroidery, jacquard, print, and heat transfer each behave differently. The best option depends on detail, texture, and budget." },
+      { heading: "Packaging", body: "Retail sleeve, hang tag, belly band, polybag, gift box, or bulk pack can be scoped before sampling." }
+    ]
+  },
+  {
+    slug: "moq-pricing-guide",
+    title: "MOQ & Pricing Guide",
+    summary: "Order scale, sample fees, tier discounts, and the main details that change custom sock pricing.",
+    type: "MOQ & Pricing Guide",
+    sections: [
+      { heading: "Order scale", body: "Pricing usually changes by quantity, artwork complexity, yarn selection, packaging, and number of SKUs." },
+      { heading: "Sampling", body: "Sample cost and timing depend on technique, color count, packaging needs, and whether artwork is production-ready." },
+      { heading: "Tier logic", body: "Larger orders can reduce unit cost, but mixed designs, special packaging, or urgent delivery may change the final quote." }
+    ]
+  },
+  {
     slug: "rfq-checklist",
     title: "Cycling sock RFQ checklist",
     summary: "A buyer-ready list of the details that make a custom sock RFQ easier to scope.",

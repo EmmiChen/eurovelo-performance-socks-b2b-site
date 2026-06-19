@@ -1,30 +1,689 @@
 ---
-import Container from "@/components/common/Container.astro";
-import PageHero from "@/components/common/PageHero.astro";
 import BaseLayout from "@/components/layout/BaseLayout.astro";
-import { resourceItems } from "@/data/site";
+import MoqPricingGuideSvg from "@/components/resources/MoqPricingGuideSvg.astro";
 import { siteTitle } from "@/utils/seo";
+import { withBase } from "@/utils/paths";
+
+const heroImage =
+  "https://deadsoxy.com/cdn/shop/files/vibrant-collection-assorted-crew-socks-bold-patterns-team-logos-lsu.webp?v=1770513690&width=3840";
+
+const heroTopics = ["Design", "Materials", "Size & Fit", "Options", "MOQ"];
+
+const featureGuides = [
+  {
+    slug: "design-guide",
+    eyebrow: "Design Guide",
+    title: "Design Guide",
+    image: "https://sockprinter.com/backend/uploads/landing_page/photos/13/Custom-Logo-Placement-Anywhere--custom-socks-1751610718.png",
+    alt: "Custom sock logo placement design guide",
+    note: "Logo placement / color match / file setup",
+    items: ["Logo placement", "Sock height comparison", "Color matching tips", "AI / EPS / SVG file setup"]
+  },
+  {
+    slug: "materials-guide",
+    eyebrow: "Materials Guide",
+    title: "Materials Guide",
+    image: "https://deadsoxy.com/cdn/shop/articles/Cotton_vs_Merino_vs_Bamboo_Socks_Complete_Fabric_Comparison.jpg?v=1773124628",
+    alt: "Sock material comparison with cotton merino and bamboo",
+    note: "Cotton / nylon / merino / bamboo / polyester",
+    items: ["Cotton / nylon / polyester", "Merino / bamboo fiber", "Moisture and durability", "Sport / retail / gift use"]
+  }
+];
+
+const resourceTiles = [
+  {
+    slug: "size-fit-guide",
+    eyebrow: "Size & Fit",
+    title: "Size & Fit Guide",
+    count: "EU / US / UK",
+    image: withBase("/assets/resource/sock-heights-reference-clean.jpg"),
+    alt: "Sock height comparison infographic",
+    tone: "dark",
+    items: ["EU / US / UK sizing", "No-show / ankle socks", "Crew / knee-high socks", "Kids / adult fit notes"]
+  },
+  {
+    slug: "customization-options",
+    eyebrow: "Options",
+    title: "Customization Options",
+    count: "Logo / cuff / pack",
+    image: withBase("/assets/resource/customization-options-real.jpg"),
+    alt: "Real custom cycling socks with visible logo placement and knit details",
+    tone: "warm",
+    items: ["Sock cuff height", "Embroidery / jacquard / transfer", "Packaging formats", "Hangtag and sleeve styles"]
+  },
+  {
+    slug: "moq-pricing-guide",
+    eyebrow: "MOQ & Pricing",
+    title: "MOQ & Pricing",
+    count: "Sampling / tiers",
+    alt: "Custom sock MOQ and pricing guide",
+    tone: "light",
+    items: ["Order scale logic", "Sampling fee notes", "Tiered discount rules", "Unit cost variables"]
+  }
+];
 ---
-<BaseLayout title={siteTitle("Resources")} description="RFQ, proof-state, and packaging resources for premium B2B cycling sock buyers." canonical="/resources">
-  <PageHero
-    kicker="Resources"
-    title="Procurement resources for clearer RFQs."
-    body="Use these short guides to prepare product, proof, packaging, and artwork details before starting a quote request."
-    secondaryHref="/request-a-quote"
-    secondaryLabel="Start RFQ"
-  />
-  <section class="bg-paper py-16">
-    <Container>
-      <div class="grid gap-5 lg:grid-cols-3">
-        {resourceItems.map((item) => (
-          <article class="rounded-[8px] border border-line bg-white p-5">
-            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-signal">{item.type}</p>
-            <h2 class="mt-3 text-[24px] font-semibold text-ink">{item.title}</h2>
-            <p class="mt-3 text-[15px] leading-6 text-graphite">{item.summary}</p>
-            <a class="mt-5 inline-flex text-[14px] font-semibold text-signal" href={`/resources/${item.slug}`}>Read resource</a>
-          </article>
-        ))}
+
+<BaseLayout title={siteTitle("Resources")} description="Visual buyer guides for custom sock design, materials, sizing, options, MOQ, and pricing." canonical="/resources" headerVariant="hero-overlay">
+  <div class="resources-page">
+    <section class="resources-hero" aria-label="Buyer resource hero">
+      <img src={heroImage} alt="Custom sock design placement guide" />
+      <span class="hero-shade" aria-hidden="true"></span>
+      <div class="hero-copy">
+        <p>VELOFIT RESOURCES</p>
+        <h1>Buyer guides for custom socks.</h1>
+        <div class="hero-topics" aria-label="Resource topics">
+          {heroTopics.map((topic) => <span>{topic}</span>)}
+        </div>
+        <a href={withBase("/request-a-quote")}>Start RFQ</a>
       </div>
-    </Container>
-  </section>
+    </section>
+
+    <section class="journal-split" aria-label="Featured resource guides">
+      {featureGuides.map((guide) => (
+        <a class="feature-panel" href={withBase(`/resources/${guide.slug}`)}>
+          <img src={guide.image} alt={guide.alt} loading="lazy" />
+          <span class="panel-shade" aria-hidden="true"></span>
+          <span class="panel-copy">
+            <em>{guide.eyebrow}</em>
+            <strong>{guide.title}</strong>
+            <small>{guide.note}</small>
+            <ul>
+              {guide.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </span>
+        </a>
+      ))}
+    </section>
+
+    <section class="resource-mosaic" aria-label="Resource guide categories">
+      {resourceTiles.map((item) => (
+          <a class={`resource-tile resource-tile--${item.tone} resource-tile--${item.slug}`} href={withBase(`/resources/${item.slug}`)}>
+            <span class="tile-visual" aria-label={item.alt}>
+              {item.slug === "size-fit-guide" ? (
+                <img class="tile-photo" src={item.image} alt={item.alt} loading="lazy" />
+              ) : item.slug === "moq-pricing-guide" ? (
+                <MoqPricingGuideSvg />
+              ) : (
+                <img class="tile-photo" src={item.image} alt={item.alt} loading="lazy" />
+              )}
+            </span>
+            <span class="tile-shade" aria-hidden="true"></span>
+            <span class="tile-copy">
+              <em>{item.eyebrow}</em>
+              <strong>{item.title}</strong>
+              <small>{item.count}</small>
+              <ul>
+                {item.items.map((entry) => <li>{entry}</li>)}
+              </ul>
+            </span>
+          </a>
+      ))}
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .resources-page {
+    --ink: #0d0b09;
+    --paper: #f4f1ea;
+    --white: #ffffff;
+    --green: #b8ff00;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .resources-hero {
+    position: relative;
+    display: grid;
+    min-height: 100svh;
+    overflow: hidden;
+    align-items: center;
+    margin: 0;
+    background: #151210;
+    color: var(--white);
+    isolation: isolate;
+  }
+
+  .resources-hero img,
+  .feature-panel img,
+  .resource-tile img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .resources-hero img {
+    object-position: center;
+  }
+
+  .hero-shade,
+  .panel-shade,
+  .tile-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.62)),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.68), rgba(0, 0, 0, 0.18) 58%, rgba(0, 0, 0, 0.54));
+  }
+
+  .hero-copy {
+    width: min(680px, calc(100% - 40px));
+    margin: 0 auto;
+    padding-top: 92px;
+    text-align: center;
+    text-shadow: 0 22px 52px rgba(0, 0, 0, 0.48);
+  }
+
+  .hero-copy p,
+  .panel-copy em,
+  .tile-copy em {
+    display: block;
+    margin: 0;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 950;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .hero-copy h1 {
+    margin: 18px 0 0;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 8vw, 98px);
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 0.86;
+  }
+
+  .hero-topics {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 26px auto 0;
+  }
+
+  .hero-topics span {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    color: rgba(255, 255, 255, 0.9);
+    padding: 0 13px;
+    font-size: 10px;
+    font-weight: 950;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
+    backdrop-filter: blur(14px);
+  }
+
+  .hero-copy a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 28px;
+    border-bottom: 1px solid currentColor;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .journal-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(34px, 4vw, 58px);
+    padding: clamp(28px, 5vw, 76px);
+    background: var(--paper);
+  }
+
+  .feature-panel,
+  .resource-tile {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+    isolation: isolate;
+  }
+
+  .feature-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(360px, 0.82fr);
+    grid-template-rows: minmax(520px, 62svh);
+    min-height: auto;
+    align-items: stretch;
+    background: #fff;
+    color: var(--ink);
+    padding: 0;
+  }
+
+  .feature-panel:first-child {
+    background: #fff;
+  }
+
+  .feature-panel:first-child img,
+  .feature-panel img {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    inset: auto;
+    object-fit: contain;
+    background: #f7f7f2;
+    padding: clamp(18px, 3vw, 42px);
+    box-sizing: border-box;
+  }
+
+  .feature-panel:nth-child(2) img {
+    grid-column: 2;
+  }
+
+  .feature-panel:nth-child(2) img {
+    object-position: center;
+  }
+
+  .feature-panel img,
+  .resource-tile img {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .panel-shade {
+    display: none;
+  }
+
+  .feature-panel:first-child .panel-shade {
+    display: none;
+  }
+
+  .panel-copy,
+  .tile-copy {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid rgba(13, 11, 9, 0.1);
+    border-top: 0;
+    background: #fff;
+    color: var(--ink);
+    padding: clamp(24px, 2.8vw, 38px);
+    text-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .panel-copy {
+    grid-column: 2;
+    grid-row: 1;
+    align-content: center;
+    border-top: 1px solid rgba(13, 11, 9, 0.1);
+    border-left: 0;
+  }
+
+  .feature-panel:nth-child(2) .panel-copy {
+    grid-column: 1;
+    border-right: 0;
+    border-left: 1px solid rgba(13, 11, 9, 0.1);
+  }
+
+  .panel-copy strong,
+  .tile-copy strong {
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 3.4vw, 54px);
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 0.9;
+  }
+
+  .panel-copy small,
+  .tile-copy small {
+    color: rgba(13, 11, 9, 0.56);
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .panel-copy ul,
+  .tile-copy ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .panel-copy li,
+  .tile-copy li {
+    min-width: 0;
+    border-top: 1px solid rgba(13, 11, 9, 0.14);
+    padding-top: 10px;
+    color: rgba(13, 11, 9, 0.72);
+    font-size: 12px;
+    font-weight: 760;
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+
+  .resource-mosaic {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(22px, 2.6vw, 40px);
+    padding: 0 clamp(28px, 5vw, 76px) clamp(34px, 5.4vw, 86px);
+    background: var(--paper);
+  }
+
+  .resource-tile {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    min-height: auto;
+    align-items: stretch;
+    background: #fff;
+    color: var(--ink);
+    padding: 0;
+  }
+
+  .resource-tile img {
+    grid-column: 1;
+    grid-row: 1;
+    object-fit: contain;
+    object-position: center;
+    background: #fffdfa;
+    padding: clamp(18px, 2.6vw, 44px);
+    box-sizing: border-box;
+  }
+
+  .tile-photo {
+    width: 100%;
+    height: 100%;
+    background: #fffdfa;
+    padding: 0;
+    object-fit: contain;
+  }
+
+  .tile-visual {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    align-items: center;
+    justify-items: center;
+    background: #fffdfa;
+    padding: clamp(18px, 2.4vw, 38px);
+    box-sizing: border-box;
+  }
+
+  .resource-tile--size-fit-guide .tile-visual {
+    position: relative;
+    aspect-ratio: 1200 / 760;
+    min-height: clamp(440px, 48vw, 720px);
+    overflow: visible;
+    background: #f3f1eb;
+    padding: 0;
+  }
+
+  .resource-tile--size-fit-guide .tile-photo {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .resource-tile--customization-options .tile-visual {
+    aspect-ratio: 16 / 9;
+    min-height: clamp(420px, 42vw, 680px);
+    background: #f7f7f2;
+    padding: 0;
+  }
+
+  .resource-tile--customization-options .tile-photo {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  :global(.resource-guide-svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .resource-tile .tile-copy {
+    grid-column: 1;
+    grid-row: 2;
+    align-content: start;
+    border-top: 0;
+    border-left: 1px solid rgba(13, 11, 9, 0.1);
+  }
+
+  .tile-shade {
+    display: none;
+  }
+
+  .resource-tile:hover,
+  .feature-panel:hover {
+    transform: translateY(-2px);
+  }
+
+  .resource-tile--light {
+    color: var(--ink);
+  }
+
+  .resource-tile--light .tile-shade {
+    display: none;
+  }
+
+  .resource-tile--light .tile-copy {
+    border-color: rgba(13, 11, 9, 0.1);
+    background: #fff;
+    text-shadow: none;
+  }
+
+  .resource-tile--light .tile-copy strong,
+  .resource-tile--light .tile-copy small,
+  .resource-tile--light .tile-copy em {
+    color: var(--ink);
+  }
+
+  .resource-tile--light .tile-copy li {
+    border-color: rgba(13, 11, 9, 0.14);
+    color: rgba(13, 11, 9, 0.72);
+  }
+
+  .resource-tile--warm .tile-shade {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .journal-split,
+    .resource-mosaic {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-panel,
+    .resource-tile {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+      min-height: auto;
+      padding: 0;
+    }
+
+    .feature-panel img,
+    .feature-panel:nth-child(2) img,
+    .tile-visual,
+    .resource-tile:nth-child(even) .tile-visual,
+    .panel-copy,
+    .feature-panel:nth-child(2) .panel-copy {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .feature-panel:first-child img {
+      position: relative;
+      width: 100%;
+      height: auto;
+      inset: auto;
+      aspect-ratio: 1 / 0.86;
+      object-fit: contain;
+    }
+
+    .feature-panel:not(:first-child) img,
+    .resource-tile img,
+    .tile-visual {
+      position: relative;
+      height: auto;
+      min-height: 340px;
+      aspect-ratio: 4 / 3;
+    }
+
+    .resource-tile--size-fit-guide .tile-visual {
+      aspect-ratio: 1200 / 760;
+      min-height: auto;
+      padding: 0;
+    }
+
+    .resource-tile--customization-options .tile-visual {
+      aspect-ratio: 16 / 9;
+      min-height: auto;
+      padding: 0;
+    }
+
+    .panel-shade,
+    .tile-shade {
+      display: none;
+    }
+
+    .panel-copy,
+    .tile-copy {
+      grid-column: 1;
+      grid-row: auto;
+      width: auto;
+      border: 1px solid rgba(13, 11, 9, 0.1);
+      border-top: 0;
+      background: #fff;
+      color: var(--ink);
+      padding: 24px;
+      backdrop-filter: none;
+    }
+
+    .panel-copy strong,
+    .tile-copy strong,
+    .panel-copy em,
+    .tile-copy em {
+      color: var(--ink);
+    }
+
+    .panel-copy small,
+    .tile-copy small,
+    .panel-copy li,
+    .tile-copy li {
+      color: rgba(13, 11, 9, 0.72);
+    }
+
+    .panel-copy li,
+    .tile-copy li {
+      border-color: rgba(13, 11, 9, 0.14);
+    }
+  }
+
+  @media (max-width: 540px) {
+    .resources-hero {
+      min-height: 92svh;
+    }
+
+    .hero-copy {
+      width: min(100% - 32px, 420px);
+      padding-top: 82px;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(42px, 13vw, 58px);
+      line-height: 0.9;
+    }
+
+    .feature-panel,
+    .resource-tile {
+      min-height: auto;
+    }
+
+    .panel-copy strong,
+    .tile-copy strong {
+      font-size: clamp(36px, 12vw, 52px);
+    }
+
+    .hero-topics {
+      gap: 7px;
+      margin-top: 22px;
+    }
+
+    .hero-topics span {
+      min-height: 31px;
+      padding: 0 10px;
+      font-size: 9px;
+    }
+
+    .feature-panel:not(:first-child) img,
+    .resource-tile img,
+    .tile-visual {
+      min-height: auto;
+      aspect-ratio: 4 / 3;
+      padding: 14px;
+    }
+
+    .resource-tile--size-fit-guide .tile-visual {
+      aspect-ratio: 1200 / 760;
+      padding: 0;
+    }
+
+    .resource-tile--customization-options .tile-visual {
+      aspect-ratio: 16 / 9;
+      padding: 0;
+    }
+
+    .panel-copy ul,
+    .tile-copy ul {
+      grid-template-columns: 1fr;
+    }
+
+    .panel-copy li,
+    .tile-copy li {
+      font-size: 12px;
+    }
+  }
+</style>

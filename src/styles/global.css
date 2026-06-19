@@ -4,7 +4,7 @@
 
 :root {
   color-scheme: light;
-  --header-h: 76px;
+  --header-h: 64px;
 }
 
 html {
@@ -74,11 +74,11 @@ textarea {
   left: 0;
   z-index: 50;
   display: grid;
-  grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
+  grid-template-columns: minmax(160px, 1fr) auto minmax(160px, 1fr);
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   border-bottom: 1px solid transparent;
-  padding: 18px 48px;
+  padding: 14px 42px;
   color: #fff;
   pointer-events: none;
 }
@@ -94,21 +94,21 @@ textarea {
   display: inline-flex;
   width: fit-content;
   align-items: center;
-  gap: 14px;
+  gap: 11px;
 }
 
 .home-hero-nav__brand span {
   display: grid;
   position: relative;
   isolation: isolate;
-  width: 54px;
-  height: 54px;
+  width: 46px;
+  height: 46px;
   overflow: hidden;
   place-items: center;
   border-radius: 999px;
   background: rgba(255, 255, 255, .98);
   color: #050505;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 950;
   letter-spacing: -.04em;
   box-shadow: 0 16px 36px rgba(0, 0, 0, .18);
@@ -116,9 +116,9 @@ textarea {
 
 .home-hero-nav__brand span::before {
   position: absolute;
-  inset: 11px 8px auto 27px;
+  inset: 9px 7px auto 23px;
   z-index: -1;
-  height: 30px;
+  height: 26px;
   border-radius: 999px;
   background: #b8ff00;
   content: "";
@@ -127,9 +127,9 @@ textarea {
 
 .home-hero-nav__brand span::after {
   position: absolute;
-  right: 9px;
-  bottom: 12px;
-  left: 9px;
+  right: 8px;
+  bottom: 10px;
+  left: 8px;
   z-index: -1;
   height: 2px;
   background: rgb(5 5 5 / 82%);
@@ -139,7 +139,7 @@ textarea {
 
 .home-hero-nav__brand strong {
   color: rgba(255, 255, 255, .92);
-  font-size: 21px;
+  font-size: 18px;
   font-style: italic;
   font-weight: 950;
   letter-spacing: .02em;
@@ -151,24 +151,24 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  min-height: 68px;
+  gap: 12px;
+  min-height: 56px;
   border: 1px solid rgba(255, 255, 255, .14);
   border-radius: 999px;
   background: rgba(5, 5, 5, .56);
-  padding: 7px 12px 7px 24px;
+  padding: 6px 10px 6px 18px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 44px rgba(0, 0, 0, .18);
   backdrop-filter: blur(18px);
 }
 
 .home-hero-nav__pill a {
   display: inline-flex;
-  min-height: 50px;
+  min-height: 42px;
   align-items: center;
   justify-content: center;
-  padding: 0 12px;
+  padding: 0 10px;
   color: #fff;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 950;
   letter-spacing: .12em;
   line-height: 1;
@@ -183,12 +183,20 @@ textarea {
   transform: translateY(-1px);
 }
 
+.home-hero-nav__pill a.is-active {
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .36);
+  color: #b8ff00;
+  box-shadow: inset 0 0 0 1px rgba(184, 255, 0, .18);
+  text-shadow: none;
+}
+
 .home-hero-nav__pill .home-hero-nav__primary {
-  min-width: 238px;
+  min-width: 202px;
   border-radius: 999px;
   background: #b8ff00;
   color: #050505;
-  padding: 0 28px;
+  padding: 0 22px;
   text-shadow: none;
   box-shadow: 0 16px 34px rgba(184, 255, 0, .2);
 }
@@ -198,13 +206,21 @@ textarea {
   color: #050505;
 }
 
+.home-hero-nav__pill .home-hero-nav__primary.is-active {
+  background: #b8ff00;
+  color: #050505;
+  box-shadow:
+    inset 0 0 0 2px rgba(5, 5, 5, .22),
+    0 16px 34px rgba(184, 255, 0, .24);
+}
+
 .home-hero-nav__utility {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 22px;
+  gap: 16px;
   color: #fff;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 950;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -226,14 +242,14 @@ textarea {
 
 .home-hero-nav__utility summary {
   display: none;
-  min-height: 50px;
+  min-height: 42px;
   align-items: center;
   border: 1px solid rgba(255, 255, 255, .18);
   border-radius: 999px;
   background: rgba(5, 5, 5, .62);
   cursor: pointer;
   list-style: none;
-  padding: 0 18px;
+  padding: 0 15px;
   box-shadow: 0 14px 32px rgba(0, 0, 0, .16);
   backdrop-filter: blur(12px);
 }
@@ -245,9 +261,9 @@ textarea {
 .home-hero-nav__utility details nav {
   position: absolute;
   right: 0;
-  top: calc(100% + 12px);
+  top: calc(100% + 10px);
   display: grid;
-  width: 260px;
+  width: 236px;
   border: 1px solid rgba(255, 255, 255, .14);
   border-radius: 16px;
   background: rgba(5, 5, 5, .9);
@@ -258,13 +274,18 @@ textarea {
 
 .home-hero-nav__utility details nav a {
   border-radius: 10px;
-  padding: 12px 13px;
+  padding: 10px 12px;
   color: rgba(255, 255, 255, .84);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .home-hero-nav__utility details nav a:hover {
   background: rgba(255, 255, 255, .08);
+  color: #b8ff00;
+}
+
+.home-hero-nav__utility details nav a.is-active {
+  background: rgba(184, 255, 0, .14);
   color: #b8ff00;
 }
 
@@ -276,7 +297,7 @@ textarea {
     linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .84)),
     repeating-linear-gradient(90deg, rgba(16, 20, 23, .03) 0 1px, transparent 1px 112px);
   color: #101417;
-  padding: 18px 48px;
+  padding: 14px 42px;
   box-shadow: 0 16px 38px rgba(16, 20, 23, .06);
   backdrop-filter: blur(18px);
   pointer-events: auto;
@@ -324,7 +345,7 @@ textarea {
 
 @media (max-width: 1280px) {
   .home-hero-nav {
-    padding-inline: 28px;
+    padding-inline: 24px;
   }
 
   .home-hero-nav__brand strong,
@@ -333,16 +354,16 @@ textarea {
   }
 
   .home-hero-nav__pill {
-    gap: 10px;
+    gap: 8px;
   }
 
   .home-hero-nav__pill a {
-    font-size: 13px;
-    padding-inline: 8px;
+    font-size: 12px;
+    padding-inline: 7px;
   }
 
   .home-hero-nav__pill .home-hero-nav__primary {
-    min-width: 190px;
+    min-width: 172px;
   }
 }
 
@@ -350,7 +371,7 @@ textarea {
   .home-hero-nav {
     display: flex;
     justify-content: space-between;
-    padding: 14px 18px;
+    padding: 12px 16px;
   }
 
   .home-hero-nav__pill {
@@ -363,12 +384,12 @@ textarea {
 
   .home-hero-nav__utility > .home-hero-nav__quote {
     display: inline-flex;
-    min-height: 50px;
+    min-height: 42px;
     align-items: center;
     border-radius: 999px;
     background: #b8ff00;
     color: #050505;
-    padding: 0 18px;
+    padding: 0 15px;
     text-shadow: none;
   }
 
@@ -377,37 +398,37 @@ textarea {
   }
 
   .home-hero-nav--page {
-    padding-top: 14px;
-    padding-bottom: 14px;
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
 }
 
 @media (max-width: 520px) {
   .home-hero-nav {
-    padding: 12px 14px;
+    padding: 10px 12px;
   }
 
   .home-hero-nav__brand span {
-    width: 44px;
-    height: 44px;
-    font-size: 13px;
+    width: 40px;
+    height: 40px;
+    font-size: 12px;
   }
 
   .home-hero-nav__utility > .home-hero-nav__quote {
-    min-height: 44px;
-    padding: 0 14px;
-    font-size: 11px;
+    min-height: 40px;
+    padding: 0 13px;
+    font-size: 10px;
   }
 
   .home-hero-nav__utility summary {
-    min-height: 44px;
-    padding: 0 14px;
-    font-size: 11px;
+    min-height: 40px;
+    padding: 0 13px;
+    font-size: 10px;
   }
 
   .home-hero-nav--page {
-    padding-top: 12px;
-    padding-bottom: 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 }
 
@@ -634,6 +655,35 @@ a:hover .brand-kicker {
 
 .footer-link:hover {
   color: #18a058;
+}
+
+.footer-flow-link {
+  display: grid;
+  gap: 2px;
+  border-left: 2px solid #dfe7e3;
+  padding-left: 12px;
+  color: #33413d;
+  transition: border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.footer-flow-link strong {
+  color: inherit;
+  font-size: 14px;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.footer-flow-link span {
+  color: #6f7d78;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.footer-flow-link:hover {
+  border-color: #18a058;
+  color: #18a058;
+  transform: translateX(2px);
 }
 
 .footer-chip {
